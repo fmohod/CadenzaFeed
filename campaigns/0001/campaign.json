@@ -1,20 +1,20 @@
 {
   "schema_version": 2,
   "id": "0001",
-  "title": "Ten flutes. Ten kids who can take one home.",
-  "share_image": "share-card.jpg",
-  "summary": "Play the flying game, then help put a flute in a kid's hands. Campaign 0001 buys ten student flutes in one order for the Cadenza Arthouse Instrument Library, which lends them to Houston kids to practice at home and passes each one to the next kid.",
+  "title": "Three flutes. For people who want to learn and do not have one.",
+  "share_image": "share-card-three-flutes.jpg",
+  "summary": "Play the flying game, then help put a flute in a learner's hands. Campaign 0001 buys three student flutes for the Cadenza Arthouse Instrument Library, which lends them to people of any age who want flute lessons and have no instrument of their own.",
   "author": "Frankie Mohammed",
   "status": "active",
   "created": "2026-09-02",
   "closes": null,
   "goal": {
-    "amount_cents": 112285,
+    "amount_cents": 34500,
     "currency": "USD"
   },
   "objective": {
     "label": "flute",
-    "count": 10
+    "count": 3
   },
   "progress": {
     "raised_cents": 7500,

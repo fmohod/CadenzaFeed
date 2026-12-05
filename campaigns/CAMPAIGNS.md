@@ -31,6 +31,17 @@ equipment, or a specific person's need the publication has come across.
 authoritative for what was actually paid; the campaign record is authoritative for what the
 campaign is, what it set out to do, and what it did.
 
+**0001 changed its objective on 2026-12-05, on the owner's direction in session.** It began as ten
+flutes for a class he taught at a Houston middle school. He stopped teaching that class on
+2026-12-04, so the same campaign, at the same address, is now three loaner flutes for people of any
+age who want lessons with him and have no instrument. What changed: title, summary, goal (345.00,
+an estimate from the 2026-09-25 price, to be priced again at checkout), `objective.count` (3), the
+story, and the share image (a new filename; the old `share-card.jpg` stays). What did not: the id,
+the address, the five Square links and their titles, the ledger, the game. The page says in its own
+text that it was rewritten and that earlier gifts count toward the three flutes; whether it also
+offers those givers a refund is the owner's decision, asked 2026-12-05. The JSON
+example in section 3 keeps the original title as an example of shape only.
+
 ## 2. Folder structure
 
 Campaigns are sequential numbered folders under `/campaigns/`, four digits, zero-padded —
