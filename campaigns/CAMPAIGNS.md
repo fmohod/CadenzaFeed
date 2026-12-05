@@ -38,8 +38,11 @@ age who want lessons with him and have no instrument. What changed: title, summa
 an estimate from the 2026-09-25 price, to be priced again at checkout), `objective.count` (3), the
 story, and the share image (a new filename; the old `share-card.jpg` stays). What did not: the id,
 the address, the five Square links and their titles, the ledger, the game. The page says in its own
-text that it was rewritten and that earlier gifts count toward the three flutes; whether it also
-offers those givers a refund is the owner's decision, asked 2026-12-05. The JSON
+text that it was rewritten and that earlier gifts count toward the three flutes. It does not invite
+those givers to write in (owner, 2026-12-05: "i'm not inviting people to communicate"). The same
+day he ruled that how the money moves is explained once, on the section page, and not repeated on
+an individual campaign: a campaign's "About this page" note says it is an appeal and links to
+`/campaigns/` for the rest. The JSON
 example in section 3 keeps the original title as an example of shape only.
 
 ## 2. Folder structure
