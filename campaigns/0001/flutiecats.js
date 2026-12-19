@@ -764,14 +764,11 @@
      page's own words. See the header for what each button does. */
   var HEADLINES = [
     "This game is so infuriating I can't believe it's free",
-    "I flew a cat into a tree for charity and I'd do it again",
     "Rocco deserved a better pilot",
     "Local cat cannot stop hitting trees. Experts baffled",
     "I have never been this angry at a pixel",
     "One more go, I said, forty minutes ago",
     "A flute-powered cat has ruined my afternoon",
-    "They said it was for the kids. Nobody said it was hard",
-    "Rocco flies for the kids. I fly into trees",
     "The hardest I've ever worked for a flute I don't get to keep",
     "Beat this or the cat wins",
     "My thumb has filed a complaint"
@@ -795,7 +792,7 @@
   function pickHeadline() { return HEADLINES[Math.floor(Math.random() * HEADLINES.length)]; }
   function shareText() {
     return SHARE_TITLE + " high score: " + share.score + ". " + share.headline + ". " +
-           "Play it, beat it, and put a flute in a Houston kid's hands: " + SHARE_URL + " #FlutieCats";
+           "Play it, beat it, and help put a flute in a learner's hands: " + SHARE_URL + " #FlutieCats";
   }
   function cardFont(px, weight) {
     return (weight || "400") + " " + px + "px 'Press Start 2P', 'IBM Plex Mono', monospace";
@@ -848,7 +845,7 @@
       c.fillText(share.name.split("").join(" "), x + 8 + c.measureText(String(share.score)).width * 4.3, y + 122);
     }
     c.font = cardFont(15, "400"); c.fillStyle = "#e8e6e3";
-    c.fillText("PLAY IT. BEAT IT. PUT A FLUTE IN A KID'S HANDS.", x, Hc - 92);
+    c.fillText("PLAY IT. BEAT IT. A FLUTE IN A LEARNER'S HANDS.", x, Hc - 92);
     c.fillStyle = "#8a9096";
     c.fillText(SHARE_URL.replace(/^https?:\/\//, "").toUpperCase(), x, Hc - 60);
     // scanlines, like the cabinet
