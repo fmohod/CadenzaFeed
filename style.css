@@ -701,6 +701,8 @@ main {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  flex-wrap: wrap;
+  gap: 10px 18px;
 }
 
 .article-footer-nav a { color: #111111; transition: color 0.2s; }
@@ -1277,3 +1279,51 @@ a.ticker-item:hover .ticker-text { color: #A07840; transition: color 0.2s; }
   /* The ticker's auto-scroll is disabled in JS under reduced motion; it can
      still be dragged by hand. */
 }
+
+/* ── ADVERTISEMENT BAND ──────────────────────────────────────
+   One per page, above the footer, never inside a story.
+   Dashed frame and the word ADVERTISEMENT so it cannot be
+   taken for a story card. A booked advertisement is words, a
+   link and at most one picture; outbound links carry
+   rel="sponsored nofollow". Rules: /how-we-are-paid.html */
+.ad-band {
+  max-width: 760px;
+  margin: 56px auto 48px;
+  padding: 14px 20px 18px;
+  border: 1px dashed rgba(17,17,17,0.45);
+  background: transparent;
+  text-align: center;
+  box-sizing: border-box;
+}
+@media (max-width: 800px) {
+  .ad-band { margin-left: 20px; margin-right: 20px; }
+}
+.ad-band-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.24em;
+  color: #555555;
+  margin: 0 0 8px;
+}
+.ad-band-line {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #222222;
+  margin: 0;
+}
+.ad-band-line a { color: #111111; text-decoration: underline; text-underline-offset: 3px; }
+.ad-band-line a:hover { color: #A07840; }
+.ad-band-line a:focus-visible { outline: 2px solid #A07840; outline-offset: 3px; }
+.ad-band img { display: block; max-width: 100%; height: auto; margin: 10px auto 0; }
+
+.footer-links {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.footer-links a { color: #CCBFA8; text-decoration: underline; text-underline-offset: 3px; }
+.footer-links a:hover { color: #F6F2EB; }
+.footer-links a:focus-visible { outline: 2px solid #C9A26B; outline-offset: 3px; }

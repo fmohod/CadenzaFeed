@@ -32,6 +32,18 @@
   </url>
 
   <url>
+    <loc>https://cadenzaarthouse.com/how-we-are-paid.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://cadenzaarthouse.com/advertise.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
     <loc>https://cadenzaarthouse.com/campaigns/</loc>
     <lastmod>2026-09-02</lastmod>
     <changefreq>weekly</changefreq>
