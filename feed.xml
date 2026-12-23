@@ -6,8 +6,32 @@
     <atom:link href="https://cadenzaarthouse.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Independent media, photography, and documentary coverage of arts, culture, and community in Houston and beyond.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 18 Jul 2026 08:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 05:41:18 +0000</lastBuildDate>
     <generator>Cadenza Arthouse manual feed builder</generator>
+    <item>
+      <title>A Nakba Survivor's Testimony, Amid a Memorial to Gaza's Killed Journalists</title>
+      <link>https://cadenzaarthouse.com/0013/</link>
+      <guid isPermaLink="true">https://cadenzaarthouse.com/0013/</guid>
+      <pubDate>Sun, 09 Aug 2026 12:00:00 -0500</pubDate>
+      <description>At a Houston exhibition of Gaza photojournalism, 91-year-old Nakba survivor and historian Dr. Ahmad Hasan Joudah anchored a memorial to Palestinian journalists killed covering the war.</description>
+      <enclosure url="https://cadenzaarthouse.com/0013/thumb.jpg" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Archive Fragment: The Artists of Bisong Art Gallery</title>
+      <link>https://cadenzaarthouse.com/0012/</link>
+      <guid isPermaLink="true">https://cadenzaarthouse.com/0012/</guid>
+      <pubDate>Tue, 28 Jul 2026 12:00:00 -0500</pubDate>
+      <description>A look back at a March 27, 2022 exhibition at Bisong Art Gallery organized by Diamond Ashman of Melanin Muse Art, featuring talented Houston women artists.</description>
+      <enclosure url="https://cadenzaarthouse.com/0012/thumb.jpg" type="image/jpeg" />
+    </item>
+    <item>
+      <title>From the Ashes We Rise: The Houston Fashion Summit Debuts With Runway, Panels and Purpose</title>
+      <link>https://cadenzaarthouse.com/0011/</link>
+      <guid isPermaLink="true">https://cadenzaarthouse.com/0011/</guid>
+      <pubDate>Sat, 18 Jul 2026 12:00:00 -0500</pubDate>
+      <description>Founder Perla Lugo's inaugural Houston Fashion Summit brought local designers, three industry panels and an eleven-vendor market to The Event Place on July 18, 2026 — a survivor-centered benefit that pledged half its proceeds to the Hearts of Grace Foundation and The Transparent Closet.</description>
+      <enclosure url="https://cadenzaarthouse.com/0011/thumb.jpg" type="image/jpeg" />
+    </item>
     <item>
       <title>No Shade Fashion Show Packs Sanman Studios for a Night of Derby-Themed Glamour</title>
       <link>https://cadenzaarthouse.com/0010/</link>
@@ -37,7 +61,7 @@
       <link>https://cadenzaarthouse.com/0007/</link>
       <guid isPermaLink="true">https://cadenzaarthouse.com/0007/</guid>
       <pubDate>Fri, 27 Sep 2024 12:00:00 -0500</pubDate>
-      <description>DiverseWorks' "River on Fire" brought together 14 Houston-based artists confronting environmental crisis and climate change at MATCH Gallery, curated by Ashley DeHoyos Sauder.</description>
+      <description>DiverseWorks’ “River on Fire” brought together 14 artists from Houston, the Gulf South and beyond, confronting environmental crisis and climate change at MATCH Gallery, curated by Ashley DeHoyos Sauder.</description>
       <enclosure url="https://cadenzaarthouse.com/0007/thumb.jpg" type="image/jpeg" />
     </item>
     <item>
@@ -52,7 +76,7 @@
       <title>Echoes of Unity at the Pan-African Connection - Dallas</title>
       <link>https://cadenzaarthouse.com/0004/</link>
       <guid isPermaLink="true">https://cadenzaarthouse.com/0004/</guid>
-      <pubDate>Wed, 03 Apr 2024 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 03 Apr 2024 12:00:00 -0500</pubDate>
       <description>I came for the poetry and accidentally found an entire Black-owned marketplace, incredible food, elders dropping wisdom, poets dropping truth, and enough unexpected moments to blow my mind clean out of my head. Welcome to the Pan-African Connection—one of Dallas' hidden cultural treasures.</description>
       <enclosure url="https://cadenzaarthouse.com/0004/thumb.jpg" type="image/jpeg" />
     </item>
@@ -60,7 +84,7 @@
       <title>Womankind 2024 by Cultured Concepts</title>
       <link>https://cadenzaarthouse.com/0003/</link>
       <guid isPermaLink="true">https://cadenzaarthouse.com/0003/</guid>
-      <pubDate>Sat, 23 Mar 2024 12:00:00 -0600</pubDate>
+      <pubDate>Sat, 23 Mar 2024 12:00:00 -0500</pubDate>
       <description>A motorcycle parade, world champion martial artists, yoga queens, artists, healers, entrepreneurs, and one visionary organizer. Step inside Womankind 2024 and experience a powerful celebration of feminine energy, community, creativity, and empowerment in the heart of Houston.</description>
       <enclosure url="https://cadenzaarthouse.com/0003/thumb.jpg" type="image/jpeg" />
     </item>
@@ -76,8 +100,8 @@
       <title>Chelita Lenice Fashion Show</title>
       <link>https://cadenzaarthouse.com/0002/</link>
       <guid isPermaLink="true">https://cadenzaarthouse.com/0002/</guid>
-      <pubDate>Sun, 11 Apr 2021 12:00:00 -0600</pubDate>
-      <description>A brief photo journal check-in at the fashion show.  Our photographer picks up an appreciation for the city and leaves something to come back for.</description>
+      <pubDate>Sun, 11 Apr 2021 12:00:00 -0500</pubDate>
+      <description>A brief photo journal check-in at the fashion show. Our photographer picks up an appreciation for the city and leaves something to come back for.</description>
       <enclosure url="https://cadenzaarthouse.com/0002/thumb.jpg" type="image/jpeg" />
     </item>
     <item>
@@ -86,7 +110,7 @@
       <guid isPermaLink="true">https://cadenzaarthouse.com/0001/</guid>
       <pubDate>Sat, 09 Feb 2019 12:00:00 -0600</pubDate>
       <description>Independent Houston artists gather for presentations and media moments in Sugarland, TX</description>
-      <enclosure url="https://cadenzaarthouse.com/0001/thumb.png" type="image/png" />
+      <enclosure url="https://cadenzaarthouse.com/0001/thumb.jpg" type="image/jpeg" />
     </item>
   </channel>
 </rss>
