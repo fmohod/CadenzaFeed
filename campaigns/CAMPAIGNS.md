@@ -83,7 +83,7 @@ the record, and the ADR-0011 manager's repo scan is what catches a mismatch.
 {
   "schema_version": 2,
   "id": "0001",
-  "title": "Ten flutes. Ten kids who can take one home.",
+  "title": "Three flutes. For people who want to learn and do not have one.",
   "summary": "One or two sentences. Reused by the section index card and by CAMT.",
   "share_image": "share-card.jpg",
   "author": "Frankie Mohammed",
