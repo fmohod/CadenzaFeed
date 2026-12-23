@@ -1,6 +1,6 @@
 /* ============================================================
    chrome.js -- the media page's own top bar and menu
-   cadenzaarthouse.com/media/  (owner's ask, 2026-10-09)
+   cadenzaarthouse.com/media/
 
    Plain JavaScript, no dependencies. It is a separate file from media.js
    on purpose: media.js is mirrored line for line between the two sites, and

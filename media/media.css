@@ -559,8 +559,8 @@ body.media-body { background: #0D0D0D; color: #F0EDE6; }
 
 
 /* ── MEDIA PAGE · APP VIEW ───────────────────────────────────
-   The phone streaming-app shape (modeled on the owner's Netflix
-   screenshots, 2026-09-04): app bar with the master logo, filter
+   The phone streaming-app shape (modeled on the Netflix
+   screenshots): app bar with the master logo, filter
    chips, a portrait billboard with the brand mark in its corner,
    rows of portrait cards with badges and progress, and a floating
    bottom tab bar. Gold where the reference is red. */
@@ -915,7 +915,7 @@ body.media-body { background: #0D0D0D; color: #F0EDE6; }
 .app-card img { top: -16.7%; height: 133.4%; }
 
 
-/* ── THE PAGE'S OWN CHROME (owner's ask, 2026-10-09) ─────────────────
+/* ── THE PAGE'S OWN CHROME ─────────────────
    This page does not wear the news masthead any more: the site's cream
    newspaper header sat directly above a dark streaming screen and read as
    two different sites. It has a slim dark bar of its own -- a way back to

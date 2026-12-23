@@ -1,31 +1,30 @@
 /* ==========================================================================
    Flutie Cats: the flying game, embedded on campaign 0001
    ==========================================================================
-   The owner's scope, 2026-09-18: a small playable Flutie Cats on this
+   The scope: a small playable Flutie Cats on this
    campaign page, right above the give buttons. The flying game only (no
    lasers, no other mode), a standalone game just for this page. No
    background music and no flute controls: touch, mouse click and keyboard
    only. The sound effects are beeps and boops made by the browser's own Web
    Audio oscillators; there is no audio file.
 
-   The high-score table (owner, 2026-09-24): the top ten scores made on this
+   The high-score table: the top ten scores made on this
    page persist, with initials and the date, so everybody can see them. The
-   page is static, so the table lives in the Worker "campaign-board" (CAMT
-   shell\campaign-board.worker.js) at the same-origin path board, next to
+   page is static, so the table lives in a small Worker at the same-origin path board, next to
    this page: one GET when this script starts, and one POST when a run makes
    the top ten and the player types initials and presses Save. What crosses
    the network is initials (1-3 letters or digits), the score, and nothing
    else; the server adds the date. The best score for the visit still lives
    in this closure.
 
-   The lifetime counters (owner, later the same day): under the table, one
+   The lifetime counters: under the table, one
    line of all-time totals for everybody who has ever played here: flights,
    time in the air, trees cleared, flaps. The same Worker keeps them; every
    run posts one small record when it ends (seconds in the air, gates
    cleared, presses), scored or not, and the reply carries the new totals.
    Nothing in that record says who flew.
 
-   Share (owner, same ask): after a run that scored, the cabinet offers a
+   Share: after a run that scored, the cabinet offers a
    picture to post: Randy in his suit, a headline drawn at random from
    HEADLINES, the score, the initials if they were saved, and this page's
    address. It is drawn on a canvas here, from randy.png in this folder, and
@@ -58,8 +57,8 @@
      - With scripts off the section stays hidden, so the page is as before.
 
    The art (drawCritter and Rocco's record) and the flight tune (GK, GK_REF,
-   gkFor, RAMP, FLY_ACCEL, and the tap pulse) are copied from the full game,
-   CAMT jobs/flute.py. What differs, on purpose:
+   gkFor, RAMP, FLY_ACCEL, and the tap pulse) are copied from the full game.
+   What differs, on purpose:
      - One character, Rocco, who leads the roster in the full game.
      - Flight is the hold rule plus the tap pulse. The trill tiers (glide,
        hover, emergency lift) are the flute's idiom and are left out.
@@ -935,7 +934,7 @@
   }
 
   /* ------------------------------------------------ home-screen shortcut --
-     "Save to home screen" (owner, 2026-09-24): a way back to the game later.
+     "Save to home screen": a way back to the game later.
      Chrome, Edge and Android fire beforeinstallprompt when the page's
      manifest qualifies; the button then opens the browser's own install
      prompt. Everywhere else (iPhone Safari, Firefox, desktop Safari) there is

@@ -472,7 +472,7 @@
     }
   }
 
-  // Which view to open on arrival (owner ruling 2026-09-04):
+  // Which view to open on arrival:
   //   ?view=guide|browse|app  → that view (the masthead's Streaming link sends ?view=guide)
   //   otherwise               → App on a phone, Browse on anything wider
   function initialView() {
