@@ -136,6 +136,60 @@ Every article ends with two things inside `.article-body`, after the prose:
 <p style="font-size:0.8rem;color:#777;"><em>About this coverage.</em> Cadenza Arthouse reporting is based on firsthand attendance and original photography by Frankie Mohammed, supported by official event materials, archival records, and verified public information. Details that could not be independently confirmed are identified as such.</p>
 ```
 
+### 2b. A short silent clip as the lead picture
+
+Added 2026-12-23. Use this when a story opens with a short clip of our own. Longer videos
+stay YouTube embeds inside `.article-body`, as in the existing articles.
+
+- **One clip per story.** The code below uses fixed ids, so a second copy on the same page
+  would not work.
+- **Clip:** in the article folder, `clip.mp4`: H.264, `yuv420p`, 1280 wide, 30 fps or less,
+  faststart, 6 to 10 seconds, made to loop. Aim for 1.5 MB; 2.5 MB is the most. If there is
+  a WebM, list its `<source>` first.
+- **Nothing hidden in it:** one video stream and no other track, sound included. No location,
+  camera or date tags.
+- **Still:** `thumb.jpg`, the clip's first frame, so the picture doesn't jump when play
+  starts. Under 200 KB. It is the video's poster and also the
+  card, feed and share picture. Set `og:image:width` and `og:image:height` to its real size.
+- **Label:** `aria-label` says in plain words what is seen.
+- **Playback:** a script starts the clip only while it is on screen. If the reader's device
+  asks for reduced motion, the still stays until they press play. A clip over 5 seconds
+  needs the pause button.
+- **Changing it after publishing:** browsers keep the site's files for four hours. Give the
+  new clip a new file name, and give the new still one for the poster and share tags. Update
+  `thumb.jpg` as well, because the site's cards look for that name; they may show the old
+  picture for up to four hours.
+- **Place:** above `<div class="article-body">`. The archive terminals read only the prose
+  inside that container, so they list the story without the clip.
+
+```html
+<figure class="story-clip" style="margin:0 0 1.6rem;">
+<video id="story-clip" muted loop playsinline preload="none" poster="thumb.jpg" width="{{WIDTH}}" height="{{HEIGHT}}" aria-label="{{WHAT IS SEEN}}" style="display:block;width:100%;height:auto;">
+<source src="clip.mp4" type="video/mp4">
+</video>
+<button type="button" id="story-clip-toggle" hidden style="margin-top:0.6rem;min-height:44px;padding:0 1rem;border:1px solid currentColor;background:none;color:inherit;font:500 0.8rem 'IBM Plex Mono',monospace;cursor:pointer;">Play video</button>
+</figure>
+<script>
+(function () {
+  var v = document.getElementById('story-clip'), b = document.getElementById('story-clip-toggle');
+  if (!v || !b) return;
+  var stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
+  function label() { b.textContent = v.paused ? 'Play video' : 'Pause video'; }
+  function run() {
+    if (seen && !stopped) { var p = v.play(); if (p) p.catch(label); } else { v.pause(); }
+  }
+  b.hidden = false;
+  v.addEventListener('play', label);
+  v.addEventListener('pause', label);
+  b.addEventListener('click', function () { stopped = !v.paused; seen = true; run(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; run(); }, { threshold: 0.4 }).observe(v);
+  }
+  label();
+})();
+</script>
+```
+
 ---
 
 ## 3. Field reference

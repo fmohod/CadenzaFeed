@@ -6,8 +6,16 @@
     <atom:link href="https://cadenzaarthouse.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Independent media, photography, and documentary coverage of arts, culture, and community in Houston and beyond.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 05:41:18 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 03:51:00 +0000</lastBuildDate>
     <generator>Cadenza Arthouse manual feed builder</generator>
+    <item>
+      <title>Coming Soon: She Started Something</title>
+      <link>https://cadenzaarthouse.com/0014/</link>
+      <guid isPermaLink="true">https://cadenzaarthouse.com/0014/</guid>
+      <pubDate>Wed, 23 Dec 2026 21:51:00 -0600</pubDate>
+      <description>On Sunday mornings, she teaches yoga in the park. In 2020, she started something for Houston's neighborhoods. Her story is coming soon.</description>
+      <enclosure url="https://cadenzaarthouse.com/0014/thumb.jpg" type="image/jpeg" />
+    </item>
     <item>
       <title>A Nakba Survivor's Testimony, Amid a Memorial to Gaza's Killed Journalists</title>
       <link>https://cadenzaarthouse.com/0013/</link>
