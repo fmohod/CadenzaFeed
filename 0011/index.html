@@ -161,7 +161,7 @@ Promise.resolve(PHOTOS)
     <div class="slideshow-count">1 / ${imgs.length}</div>
     <button class="slideshow-arrow prev" aria-label="Previous">&#8249;</button>
     <button class="slideshow-arrow next" aria-label="Next">&#8250;</button>
-    ${imgs.map((src, i) => `<img src="${src}" class="${i === 0 ? 'active' : ''}" alt="${headline} — photo ${i + 1} of ${imgs.length}" loading="lazy">`).join('')}
+    ${imgs.map((src, i) => `<img src="${src}" class="${i === 0 ? 'active' : ''}" alt="${headline} — photo ${i + 1} of ${imgs.length}" loading="${i === 0 ? 'eager' : 'lazy'}">`).join('')}
     <div class="slideshow-dots">
       ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
     </div>
