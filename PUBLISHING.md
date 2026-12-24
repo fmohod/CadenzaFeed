@@ -155,8 +155,10 @@ stay YouTube embeds inside `.article-body`, as in the existing articles.
 - **Playback:** a script starts the clip only while it is on screen. If the reader's device
   asks for reduced motion, the still stays until they press play. A clip over 5 seconds
   needs the pause button.
-- **Changing it after publishing:** browsers keep the site's files for four hours. Give the
-  new clip a new file name, and give the new still one for the poster and share tags. Update
+- **Changing it after publishing:** Cloudflare and browsers keep the site's files for four
+  hours. Replace `clip.mp4` and give its `<source>` address a new version number (`?v=2`, then
+  `?v=3`). After the push, purge the old address at Cloudflare. Give a new still a new file
+  name for the poster and share tags. Update
   `thumb.jpg` as well, because the site's cards look for that name; they may show the old
   picture for up to four hours.
 - **Place:** above `<div class="article-body">`. The archive terminals read only the prose
