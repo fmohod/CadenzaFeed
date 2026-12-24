@@ -995,6 +995,10 @@ main {
   -webkit-user-select: none;
 }
 
+/* The page leaves the bar hidden until there is news; display: flex above
+   would show it empty. */
+.press-ticker[hidden] { display: none; }
+
 .press-ticker.is-dragging { cursor: grabbing; }
 
 .ticker-label {
