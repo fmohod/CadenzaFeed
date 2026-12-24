@@ -144,6 +144,15 @@ const PHOTOS = [
   "_FSM8429.jpg",
 ];
 
+// One description per picture, in the same order as PHOTOS.
+const ALTS = [
+  "Six people in workout clothes stand in a half circle on a fenced, covered concrete court and listen to a speaker dressed in black, with bags and water bottles nearby.",
+  "People squat during a group workout on a covered basketball court, facing a person in a black shirt with red block letters across the back.",
+  "Under a large oak tree, a speaker in sunglasses, a black T-shirt and camouflage pants kneels beside a helmet and gear pouches while people sit and stand around listening.",
+  "On a shaded park plaza, a yoga leader wearing a headset microphone sits on a blanket with legs wide and arms raised while five people on mats hold the same pose.",
+  "A person in sunglasses, a black T-shirt and camouflage pants smiles and leans forward under a large green rucksack, gripping the shoulder straps.",
+];
+
 Promise.resolve(PHOTOS)
 .then(files => {
   const imgs = files.map(name => 'images/' + encodeURIComponent(name));
@@ -163,6 +172,8 @@ Promise.resolve(PHOTOS)
       ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
     </div>
   `;
+
+  wrap.querySelectorAll('img').forEach((img, i) => { if (ALTS[i]) img.alt = ALTS[i]; });
 
   const meta = document.querySelector('.article-meta');
   if (meta) meta.after(wrap);

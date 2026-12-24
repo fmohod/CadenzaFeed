@@ -149,6 +149,17 @@ const PHOTOS = [
   "20240927_201552.jpg",
 ];
 
+// One description per picture, in the same order as PHOTOS.
+const ALTS = [
+  "A table holds stacked \"River on Fire\" exhibition handouts from DiverseWorks, postcards reading \"The air we breathe is shared,\" a clipboard and a box of free stickers.",
+  "A large gray-toned drawing across three panels shows round storage tanks and pipes beside still water, with more tanks along the horizon.",
+  "A square painting on a gallery wall shows dark blue branching lines, like a river and its streams, across tan and teal patches dotted with small white specks.",
+  "A sheer fabric hanging with gold tassels shows a snake shape and curling lines stitched in blue cord over printed pink clover flowers and pale yellow circles.",
+  "Thirty-five small sheets of paper pinned to a wall in a grid each show a faint brown image of a different plant or flower.",
+  "Thirty-five small sheets of paper pinned to a wall in a grid each show a plant drawn in black over a smudged gray patch.",
+  "A pink and blue fabric banner on a wall reads \"The climate crisis is not equally distributed\" in yellow capital letters, with small white arrows scattered around.",
+];
+
 Promise.resolve(PHOTOS)
 .then(files => {
   const imgs = files.map(name => 'images/' + encodeURIComponent(name));
@@ -168,6 +179,8 @@ Promise.resolve(PHOTOS)
       ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
     </div>
   `;
+
+  wrap.querySelectorAll('img').forEach((img, i) => { if (ALTS[i]) img.alt = ALTS[i]; });
 
   const meta = document.querySelector('.article-meta');
   if (meta) meta.after(wrap);

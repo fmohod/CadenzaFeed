@@ -147,6 +147,15 @@ const PHOTOS = [
   "20250713_180704.jpg",
 ];
 
+// One description per picture, in the same order as PHOTOS.
+const ALTS = [
+  "A table holds posters reading \"They tried to bury us, they didn't know we were seeds\" and \"United We Dream Texas,\" with QR code sheets, cards and a cup of pens.",
+  "Three people in orange T-shirts, two with United We Dream Texas logos, smile beside a table as two of them wave, with guests mingling in the room behind.",
+  "A guest in a blue embroidered dress holds up a white mug and smiles, while a person with a microphone and papers and another in a tan shirt smile nearby by a red wall.",
+  "A hand holds a blue paper fan on a wooden stick, printed with \"I am worthy of dignity, healing, and love\" and the Yo Soy Migrante logo.",
+  "An orange event flyer reads \"Cafecito, Comunidad, Cultura,\" Sunday July 13, 12 to 3 PM, with a raised fist, a coffee cup and dancers drawn among palm leaves.",
+];
+
 Promise.resolve(PHOTOS)
 .then(files => {
   const imgs = files.map(name => 'images/' + encodeURIComponent(name));
@@ -166,6 +175,8 @@ Promise.resolve(PHOTOS)
       ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
     </div>
   `;
+
+  wrap.querySelectorAll('img').forEach((img, i) => { if (ALTS[i]) img.alt = ALTS[i]; });
 
   const meta = document.querySelector('.article-meta');
   if (meta) meta.after(wrap);

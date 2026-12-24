@@ -148,6 +148,19 @@ const PHOTOS = [
   "PSX_20231019_101410.jpg",
 ];
 
+// One description per picture, in the same order as PHOTOS.
+const ALTS = [
+  "Two lines of dancers face each other on a gray rug in a room with world map canvases on the wall and hand drums in the foreground.",
+  "Three people stand close together and smile outside a building at night, one in a blue tunic, one in a white top and patterned skirt, one in a gray graphic shirt.",
+  "A dancer in a blue outfit guides the hands of a dancer in an olive shirt dress as the two face each other, with conga drums behind.",
+  "Dancers in a line step in time opposite a leader in a blue outfit, in a room with world map art, a blue sofa and a vendor table.",
+  "A dancer in a bright blue tunic and pants bends low with hands out mid-step, while a dancer in an olive shirt dress smiles behind with a hand on the hip.",
+  "A person in a white tank top, beaded necklace and blue and yellow patterned skirt stands smiling in front of colorful world map canvases.",
+  "A row of dancers mid-step faces a leader in a blue outfit across a rug, with hanging light bulbs in the window and a seated guest behind.",
+  "A person in a blue tunic gestures with both arms while speaking to a group standing on a rug, with hand drums and DJ equipment in the foreground.",
+  "A dancer in an olive shirt dress and brown platform sandals leans back with one arm stretched out, next to small paintings of sky on easels.",
+];
+
 Promise.resolve(PHOTOS)
 .then(files => {
   const imgs = files.map(name => 'images/' + encodeURIComponent(name));
@@ -167,6 +180,8 @@ Promise.resolve(PHOTOS)
       ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
     </div>
   `;
+
+  wrap.querySelectorAll('img').forEach((img, i) => { if (ALTS[i]) img.alt = ALTS[i]; });
 
   const meta = document.querySelector('.article-meta');
   if (meta) meta.after(wrap);

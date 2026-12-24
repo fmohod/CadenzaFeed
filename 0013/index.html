@@ -168,6 +168,29 @@ const PHOTOS = [
   "_FSM6032.jpg",
 ];
 
+// One description per picture, in the same order as PHOTOS.
+const ALTS = [
+  "Dr. Ahmad Hasan Joudah, in a gray suit and keffiyeh scarf, sits in an inlaid wooden armchair and raises a hand while speaking into a microphone in a gallery hung with framed photographs.",
+  "Dr. Ahmad Hasan Joudah laughs while seated in an inlaid wooden armchair behind microphones, wearing a gray suit, red tie and keffiyeh scarf, with two water bottles on the table.",
+  "A closer vertical view of Dr. Ahmad Hasan Joudah laughing beside a microphone, in a gray suit, red tie and keffiyeh scarf with red and green trim, a ring on one finger.",
+  "Dr. Ahmad Hasan Joudah, seated at a white table behind microphones, holds up a yellowed document bearing a small portrait photo, with a framed photo of boats and birds on the wall.",
+  "A speaker in a gray suit, red tie and keffiyeh scarf looks down at a small card held in one hand at a table, with a photographer and a guest standing behind.",
+  "A hand reaches toward a yellowed, taped Arabic document with a small portrait photo and a stamp, lying in a clear sleeve among other old papers on a white table.",
+  "A printed exhibition caption in English and Arabic, titled \"Amina's Story of Survival in War\", tells of two cousins displaced in Gaza and is credited \"Photos by: Haneen Salem\".",
+  "Two smiling children sit outdoors behind a plastic crate of small goods, one in a gray sweatshirt and one in a dark sweatshirt with a red and yellow emblem, in a print from the exhibition.",
+  "An exhibition panel shows hands holding a phone with a portrait of a smiling person in a patterned headscarf, before a press vest, above journalist Malak Abu Odeh's words on Ayat Khadoura.",
+  "An exhibition panel shows two hands cradling a phone with a portrait of a person in a dark shirt, above journalist Saif Riad al-Suwaiti's words on the loss of Abdulkarim Odeh.",
+  "An exhibition panel shows hands holding a phone with a picture of a smiling person in a striped shirt, before a \"PRESS\" vest, above videographer Anas Fatiha's words on Hamza Al-Dahdouh.",
+  "An exhibition panel shows hands holding a phone with a picture of a person in a checkered headscarf carrying a camera, above photojournalist Ekhlas Al-Qenawi's words on Fuad Abu Khamash.",
+  "An exhibition panel shows a laptop screen with a reporter in a headscarf and \"PRESS\" vest holding a microphone before a crowd, above journalist Amal al-Wadia's words on Alaa Al-Hams.",
+  "An exhibition panel shows hands holding a phone with a portrait of a smiling person in a red headscarf and embroidered white dress, above journalist Shorouq Shahin's words on Hiba Al-Abadlah.",
+  "An exhibition panel shows clasped hands holding a phone with a portrait of a bearded person in a cap, above journalist Mohammed Bassem Daher's words on Mustafa al-Thariya and Samer Abu Daqqa.",
+  "An exhibition panel shows hands holding a phone with a picture of a smiling person in a helmet and \"PRESS\" vest, above photojournalist Abd al-Hakim Abu Rayash's words on Nidal Al-Wahidi.",
+  "An exhibition panel shows hands holding a phone with a picture of two smiling people side by side, before a blue press vest, above journalist Wissam Yassin's words on Hala Ahmed and Ahmad Badir.",
+  "A printed panel titled \"A Tribute to Colleagues\" describes the exhibition honoring journalists killed in Gaza and introduces photographer Bilal Al-Hams, with the Untold Palestine logo and a QR code.",
+  "A printed panel headed \"Gaza Habibti\" in Arabic and English explains the exhibition and the Untold Palestine collective, a group of Palestinian photographers and visual storytellers.",
+];
+
 Promise.resolve(PHOTOS)
 .then(files => {
   const imgs = files.map(name => 'images/' + encodeURIComponent(name));
@@ -187,6 +210,8 @@ Promise.resolve(PHOTOS)
       ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
     </div>
   `;
+
+  wrap.querySelectorAll('img').forEach((img, i) => { if (ALTS[i]) img.alt = ALTS[i]; });
 
   const meta = document.querySelector('.article-meta');
   if (meta) meta.after(wrap);

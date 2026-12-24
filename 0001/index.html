@@ -147,6 +147,18 @@ const PHOTOS = [
   "_FSM8801.jpg",
 ];
 
+// One description per picture, in the same order as PHOTOS.
+const ALTS = [
+  "Two smiling guests hold up framed paintings, one a green and orange rose design and the other a gold figure on a red background.",
+  "A smiling guest in a denim vest holds up a poster of a pink figure lounging in a stemmed glass of red drink, in front of a yellow wall.",
+  "Two speakers with microphones stand between loudspeakers lit green, one looking down at a raised wrist while the other rests a hand on the first speaker's shoulder.",
+  "A person in a denim jacket, with sunglasses pushed up on the head, adjusts headphones while seated at a microphone and a laptop.",
+  "An artist with long hair braided along one side draws on a tablet resting on a laptop, with an ink drawing of flowers propped up on the table.",
+  "A speaker in a plaid shirt and orange pants raises one arm high and smiles while talking into a microphone.",
+  "A person in a cream sweater and a copper corset belt reacts with a wide open mouth and a raised hand, then laughs, beside a studio microphone.",
+  "Two people hold up paintings, a green and orange rose and a figure in a green top, in a room with framed zebra pictures on the wall.",
+];
+
 Promise.resolve(PHOTOS)
 .then(files => {
   const imgs = files.map(name => 'images/' + encodeURIComponent(name));
@@ -166,6 +178,8 @@ Promise.resolve(PHOTOS)
       ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
     </div>
   `;
+
+  wrap.querySelectorAll('img').forEach((img, i) => { if (ALTS[i]) img.alt = ALTS[i]; });
 
   const meta = document.querySelector('.article-meta');
   if (meta) meta.after(wrap);

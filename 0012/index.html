@@ -167,6 +167,38 @@ const PHOTOS = [
   "PSX_20230512_175859.jpg",
 ];
 
+// One description per picture, in the same order as PHOTOS.
+const ALTS = [
+  "A guest in round glasses, a white blouse and a pink jacket stands before a brick wall hung with a painting of a figure in orange.",
+  "Two guests smile with arms around each other, one in a tied light blue shirt and white pants, the other in a pink jacket over a white blouse.",
+  "A guest in a white crop top, with hair in two braided buns and tattoos on both shoulders, glances to the side in the gallery.",
+  "A close view of a guest with two braided buns, a nose ring and a small pendant necklace, looking off to one side.",
+  "Six people in white, yellow and neon green outfits pose and laugh together in front of a brick wall hung with paintings.",
+  "A close group shot centers on a person in a patterned orange head wrap and large earrings raising a hand, with others crowding in around.",
+  "Fourteen people pose in two rows, four kneeling in front, before a brick gallery wall hung with colorful paintings.",
+  "A performer in a yellow mesh top and cream pants swings a green hoop on the gallery floor while a person in a cream dress watches from the stairs.",
+  "A closer view of the hoop performer in a yellow top, eyes closed, in front of small paintings on easels, with an onlooker on the stairs above.",
+  "On a small stage, a person in a dark green dress and bucket hat sits smiling with a hand to the chest beside a person standing in a cream satin dress.",
+  "A violinist in a black halter top and cream pants leans against a brick wall in an alley, holding the violin by its neck.",
+  "On stage, a person in a bright blue strapless dress clasps hands with a seated person in a cream dress and orange head wrap, both laughing.",
+  "A dancer in a neon green mesh top whips long locs through the air, eyes closed, with small paintings on easels behind.",
+  "A dancer in a neon green top and white pants folds forward on the floor with arms stretched out, beneath shelves of paintings in a dim gallery.",
+  "A dancer in a neon green top and white pants kneels on the floor, smiling in blue lipstick, hair swinging upward.",
+  "Two people share a chair on stage, one in a cream dress and orange head wrap smiling, the other in a light blue shirt and white pants gesturing while speaking.",
+  "A speaker in a pink blazer and glasses gestures while talking on stage beside a seated person in a cream dress and orange head wrap.",
+  "A drummer in round glasses, a striped short-sleeve shirt and ripped jeans plays two conga drums in front of colorful paintings.",
+  "A violinist with eyes closed and bright pink lipstick plays up close, a ringed hand on the violin's neck blurred in the foreground.",
+  "A tight close-up of a violinist's face, eyes closed, chin resting on the violin.",
+  "A person in a cream dress and orange head wrap sits on a raised stage with legs stretched out as two guests at the top of the stairs applaud.",
+  "A person with shoulder-length auburn hair, clear-framed glasses and a light blue shirt smiles broadly in front of an ivy-covered wall.",
+  "A close portrait of a smiling person in clear-framed glasses and a gold hoop earring, in front of an ivy-covered wall.",
+  "A violinist in a black halter top and pale high-waisted pants looks down, a bow in one hand and a violin in the other, beside a glass block wall.",
+  "A violinist looks straight ahead over the instrument, bow on the strings, in front of a brick wall.",
+  "Seen from below, a violinist in a black top and white pants reaches an open hand forward in front of a glowing glass block wall.",
+  "A violinist in a black halter top and cream pants holds a violin and bow upright in front of the body in a corner by a brick wall.",
+  "A violinist smiles and leans against a brick wall, a violin held at the side by its neck.",
+];
+
 Promise.resolve(PHOTOS)
 .then(files => {
   const imgs = files.map(name => 'images/' + encodeURIComponent(name));
@@ -186,6 +218,8 @@ Promise.resolve(PHOTOS)
       ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
     </div>
   `;
+
+  wrap.querySelectorAll('img').forEach((img, i) => { if (ALTS[i]) img.alt = ALTS[i]; });
 
   const meta = document.querySelector('.article-meta');
   if (meta) meta.after(wrap);

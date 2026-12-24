@@ -148,6 +148,18 @@ const PHOTOS = [
   "08_sammy.jpg",
 ];
 
+// One description per picture, in the same order as PHOTOS.
+const ALTS = [
+  "A host in an orange jacket speaks into a microphone on the open floor, beside a guest in a shimmering gown, with a rack of clothes and guests behind them.",
+  "A model in a shimmering bronze jacket dress patterned with gold stars, over a gold pleated hem, stands with a hand to the chest in front of an arch of red, orange and yellow balloons.",
+  "A model in a green crushed-velvet dress with sheer, sparkling sleeves and a long beaded necklace pauses on the runway with one hand raised to the hair.",
+  "A model in a white satin halter dress and silver strappy heels poses with hands on hips in front of the balloon arch.",
+  "A model in a white strapless mini dress trimmed with a garland of pink, orange and white flowers walks the runway, seen in profile.",
+  "A model in a long red halter gown with a ruffled collar and a red and gold hem carries a matching bouquet down the runway, while a guest in the foreground films on a phone.",
+  "A model in a black strapless dress, long black gloves and a rhinestone necklace stands at the runway mark.",
+  "Sammy, a small black and tan dog, rests in a polka-dotted bed among jars of treats at his vendor table.",
+];
+
 Promise.resolve(PHOTOS)
 .then(files => {
   const imgs = files.map(name => 'images/' + encodeURIComponent(name));
@@ -167,6 +179,8 @@ Promise.resolve(PHOTOS)
       ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
     </div>
   `;
+
+  wrap.querySelectorAll('img').forEach((img, i) => { if (ALTS[i]) img.alt = ALTS[i]; });
 
   const meta = document.querySelector('.article-meta');
   if (meta) meta.after(wrap);

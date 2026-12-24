@@ -149,6 +149,21 @@ const PHOTOS = [
   "20260717_220108.jpg",
 ];
 
+// One description per picture, in the same order as PHOTOS.
+const ALTS = [
+  "A speaker in a red mini dress, red tights and a red flower headpiece holds a microphone beside a DJ table and speakers as seated guests in hats watch.",
+  "An artist in a cream shirt, arms spread wide, pulls a green covering off a large canvas on an easel as a guest films with a phone and a seated crowd looks on.",
+  "An artist in a cream shirt reaches up to peel the last green strip from the top of a pink canvas on an easel, next to a DJ table, as guests in hats watch.",
+  "The uncovered painting stands on an easel, showing two figures and a galloping horse under a banner ending in \"SOMEONE\", as an artist in a cream shirt stands beside it with another person.",
+  "Models walk the runway in a line in denim looks, led by one in a plaid cap, gray wrap top and pleated mini skirt with red heels, between white lattice fences.",
+  "A model in a light blue cropped top, distressed denim mini skirt and pink ankle socks with heels poses with elbows raised and hands at the neck as other models pass on the runway.",
+  "A model in a dark denim vest and white ruffled mini skirt poses with a hand on the hip, looking over a shoulder, as other models pass on the runway.",
+  "A model in a wide-brimmed pink hat and a brown and white cowhide-print halter dress with a jeweled belt walks past a green vintage suitcase on the runway as seated guests watch.",
+  "A model with a blonde bob in a rust satin bikini top and matching wrap skirt poses with one hand on the hip and one raised to the head beside the seated crowd.",
+  "A model in a rust satin top and skirt turns in profile on the runway, hand on hip, looking back over a shoulder, in white heeled sandals.",
+  "A model in an orange bra top and asymmetrical orange skirt carries a clear plastic bag down the runway in clear strappy heels, past guests seated behind white lattice.",
+];
+
 Promise.resolve(PHOTOS)
 .then(files => {
   const imgs = files.map(name => 'images/' + encodeURIComponent(name));
@@ -168,6 +183,8 @@ Promise.resolve(PHOTOS)
       ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
     </div>
   `;
+
+  wrap.querySelectorAll('img').forEach((img, i) => { if (ALTS[i]) img.alt = ALTS[i]; });
 
   const meta = document.querySelector('.article-meta');
   if (meta) meta.after(wrap);

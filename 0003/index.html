@@ -145,6 +145,15 @@ const PHOTOS = [
   "20240327_191447-ANIMATION.gif",
 ];
 
+// One description per picture, in the same order as PHOTOS.
+const ALTS = [
+  "Four panelists sit on white sofas on a stage lit purple, one holding a microphone, as a child in a sequined pink dress stands at the coffee table.",
+  "An instructor in a black T-shirt and a participant in an orange top grapple at close range during a self-defense demonstration, as a guest in a yellow cardigan looks on.",
+  "An instructor in a black T-shirt reading \"knowledge is freedom\" grips the outstretched arms of a participant in an orange dress during a self-defense demonstration.",
+  "A person in a green and white tie-dye dress sits on a concrete floor playing a row of colored sound bowls with mallets while two guests sit at the sides of the room.",
+  "An instructor in a black T-shirt shows how to break free as a participant in an orange top holds an arm around the instructor's neck from behind, with other guests watching.",
+];
+
 Promise.resolve(PHOTOS)
 .then(files => {
   const imgs = files.map(name => 'images/' + encodeURIComponent(name));
@@ -164,6 +173,8 @@ Promise.resolve(PHOTOS)
       ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
     </div>
   `;
+
+  wrap.querySelectorAll('img').forEach((img, i) => { if (ALTS[i]) img.alt = ALTS[i]; });
 
   const meta = document.querySelector('.article-meta');
   if (meta) meta.after(wrap);

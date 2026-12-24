@@ -147,6 +147,18 @@ const PHOTOS = [
   "_FSM6662.jpg",
 ];
 
+// One description per picture, in the same order as PHOTOS.
+const ALTS = [
+  "A worn pink wall holds framed artworks, among them a crying sun over cactuses with skull faces and a pair of skeletons, below a cloth banner that reads \"abolish ice\".",
+  "A cream quilted cloth banner on a pink wall reads \"abolish ice\" in black letters between two black butterflies and two red flowers.",
+  "A Spanish-language Houston DSA flyer headed \"ICE fuera de Houston!\" lists four demands and has a QR code under the heading \"Apoye a la Familia Araújo\".",
+  "A Houston DSA flyer headed \"Join the fight!\" lists upcoming events, including a working group meeting, a community assembly, canvassing and \"Pack City Hall!\" on July 28.",
+  "An English-language Houston DSA flyer headed \"ICE out of Houston!\" lists four demands and has a QR code under the heading \"Donate to the Araújo Family\".",
+  "A printed Immigrant Defense Project sheet answers questions such as \"Can ICE agents enter my home to arrest me?\" beside a drawing of an officer with a raised hand.",
+  "A speaker with long curly hair and a Houston DSA T-shirt talks into a fuzzy microphone beside wooden picnic tables, with a sign reading \"I.C.E. is not welcome here!\" in a window behind.",
+  "Two people lean over a wooden table sorting cards, flyers and signs that read \"Stop\" and \"Employees Only\"; one wears a black Houston DSA T-shirt, the other a white DSA Houston shirt.",
+];
+
 Promise.resolve(PHOTOS)
 .then(files => {
   const imgs = files.map(name => 'images/' + encodeURIComponent(name));
@@ -166,6 +178,8 @@ Promise.resolve(PHOTOS)
       ${imgs.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
     </div>
   `;
+
+  wrap.querySelectorAll('img').forEach((img, i) => { if (ALTS[i]) img.alt = ALTS[i]; });
 
   const meta = document.querySelector('.article-meta');
   if (meta) meta.after(wrap);
