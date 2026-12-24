@@ -1138,10 +1138,10 @@ html.mx-open .mx-drawer { transform: none; visibility: visible; transition: tran
 .mx-footer-links { display: flex; flex-wrap: wrap; gap: 4px 26px; }
 
 .mx-footer-links a {
-  padding: 8px 0;
+  padding: 12px 0;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #C8C4BC;
 }

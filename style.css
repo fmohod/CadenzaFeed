@@ -1324,13 +1324,18 @@ a.ticker-item:hover .ticker-text { color: #A07840; transition: color 0.2s; }
 .ad-band-line a:focus-visible { outline: 2px solid #A07840; outline-offset: 3px; }
 .ad-band img { display: block; max-width: 100%; height: auto; margin: 10px auto 0; }
 
+/* footer links: large enough to read and far enough apart to press on a phone; they wrap as whole links */
 .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 26px;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.footer-links a { color: #CCBFA8; text-decoration: underline; text-underline-offset: 3px; }
+.footer-links a { display: inline-block; padding: 12px 2px; color: #CCBFA8; text-decoration: underline; text-underline-offset: 4px; }
 .footer-links a:hover { color: #F6F2EB; }
 .footer-links a:focus-visible { outline: 2px solid #C9A26B; outline-offset: 3px; }
 
