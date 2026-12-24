@@ -679,6 +679,8 @@ main {
 }
 
 .article-body img { margin: 28px 0; }
+/* The page body carries article-body too, so the rule above also reached the slideshow (a strip on top, the bottom of tall photos cut off) and the masthead logo. */
+.article-body .slideshow-wrap img, .article-body .masthead-logo { margin: 0; }
 
 .article-body iframe {
   width: 100%;

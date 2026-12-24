@@ -693,7 +693,7 @@ body.media-body { background: #0D0D0D; color: #F0EDE6; }
 
 .app-billboard-btns {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));   /* side by side where the whole label fits, else stacked */
   gap: 10px;
   width: 100%;
   margin-top: 6px;
