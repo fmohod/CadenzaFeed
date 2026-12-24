@@ -1197,3 +1197,14 @@ html.mx-open .mx-drawer { transform: none; visibility: visible; transition: tran
 @media (prefers-reduced-motion: reduce) {
   .mx-bar, .mx-scrim, .mx-drawer, .mx-nav a { transition: none; }
 }
+
+/* the narrowest phones: the top bar's three parts were a few pixels wider than the screen */
+@media (max-width: 360px) {
+  .mx-bar-inner { padding: 0 10px; gap: 6px; }
+  .mx-back, .mx-menu-btn { padding: 0 10px; gap: 6px; letter-spacing: 0.06em; }
+  .mx-back { padding-left: 6px; }
+  .mx-brand { gap: 8px; }
+  .mx-brand-name { font-size: 1.3rem; }
+  /* a row's small caption drops under its heading when the two do not fit on one line */
+  .app-row-head { flex-wrap: wrap; }
+}

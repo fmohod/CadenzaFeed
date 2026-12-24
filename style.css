@@ -1333,3 +1333,6 @@ a.ticker-item:hover .ticker-text { color: #A07840; transition: color 0.2s; }
 .footer-links a { color: #CCBFA8; text-decoration: underline; text-underline-offset: 3px; }
 .footer-links a:hover { color: #F6F2EB; }
 .footer-links a:focus-visible { outline: 2px solid #C9A26B; outline-offset: 3px; }
+
+/* a long email address may break onto a second line instead of pushing the page wider than a narrow phone */
+a[href^="mailto:"] { overflow-wrap: anywhere; }
