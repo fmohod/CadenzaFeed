@@ -122,19 +122,17 @@ footer) is unchanged from any existing article — copy it from the most recent
 folder. **The article prose goes inside `<div class="article-body">`.** The game's
 terminal reader extracts that container, so keep the prose there.
 
-### 2a. Standard footer — the methodology note (every article)
+### 2a. Standard footer — the credit line (every article)
 
-Every article ends with two things inside `.article-body`, after the prose:
+Every article ends with one thing inside `.article-body`, after the prose: a small
+**italic credit/dateline** line (event, date, venue, photo credit; note any details that
+remain unconfirmed at publication). A coming-soon teaser may leave it out.
 
-1. A small **italic credit/dateline** line (event, date, venue, photo credit; note any
-   details that remain unconfirmed at publication).
-2. The standard **"About this coverage"** methodology note — identical on every piece.
-   It signals firsthand, independent reporting and distinguishes the archive from
-   auto-generated content. Paste it verbatim (adjust the reporter name only if needed):
-
-```html
-<p style="font-size:0.8rem;color:#777;"><em>About this coverage.</em> Cadenza Arthouse reporting is based on firsthand attendance and original photography by Frankie Mohammed, supported by official event materials, archival records, and verified public information. Details that could not be independently confirmed are identified as such.</p>
-```
+**No "About this coverage" note on stories.** Until 2026-12-23 every piece also ended with
+a standard methodology paragraph. The owner ruled it off the story pages that night: it
+repeated on every piece what a reader already assumes of a news outlet, and it took away
+from the story. The statement now lives once, on `standards.html` under "Sourcing and
+attribution". Do not paste it into an article, and change its wording only there.
 
 ### 2b. A short silent clip as the lead picture
 
@@ -265,7 +263,7 @@ consistent with slugs (use the same `george-jackson` everywhere).
 - [ ] Slugs are kebab-case and reuse existing ones where they exist.
 - [ ] `thumb.jpg` (or `.png`) present; photos in `images/`.
 - [ ] Prose is inside `<div class="article-body">`.
-- [ ] Italic credit/dateline line + the standard **"About this coverage"** footer are present (§2a).
+- [ ] Italic credit/dateline line is present, and no "About this coverage" note (§2a).
 - [ ] Want it website-only? Set `game-record` to `false`.
 
 ---
