@@ -130,22 +130,27 @@
 <span>Filed under: Culture</span>
 </div>
 
-<!-- Auto slideshow — drop photos into /0010/images/ and they'll appear here automatically. -->
+<!-- Slideshow: the photos in images/, listed in PHOTOS below. -->
 <script>
 (function() {
-const GITHUB_USER = 'fmohod';
-const GITHUB_REPO = 'CadenzaFeed';
-const id = document.querySelector('meta[name="article-id"]')?.content;
-if (!id) return;
+// The photos in images/, in the order they show. Add a line when a photo is added.
+const PHOTOS = [
+  "20260717_202729(0).jpg",
+  "20260717_204917.jpg",
+  "20260717_204937.jpg",
+  "20260717_205004.jpg",
+  "20260717_213938.jpg",
+  "20260717_213942(0).jpg",
+  "20260717_213947.jpg",
+  "20260717_215920.jpg",
+  "20260717_220041.jpg",
+  "20260717_220043.jpg",
+  "20260717_220108.jpg",
+];
 
-fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${id}/images`)
-.then(r => r.ok ? r.json() : null)
+Promise.resolve(PHOTOS)
 .then(files => {
-  if (!files) return;
-
-  const imgs = files
-    .filter(f => /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name))
-    .map(f => f.download_url);
+  const imgs = files.map(name => 'images/' + encodeURIComponent(name));
 
   if (!imgs.length) return;
 

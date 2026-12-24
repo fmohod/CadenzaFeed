@@ -132,22 +132,24 @@
 <span>Filed under: Culture</span>
 </div>
 
-<!-- Auto slideshow — drop photos into /0011/images/ and they'll appear here automatically. -->
+<!-- Slideshow: the photos in images/, listed in PHOTOS below. -->
 <script>
 (function() {
-const GITHUB_USER = 'fmohod';
-const GITHUB_REPO = 'CadenzaFeed';
-const id = document.querySelector('meta[name="article-id"]')?.content;
-if (!id) return;
+// The photos in images/, in the order they show. Add a line when a photo is added.
+const PHOTOS = [
+  "01_room.jpg",
+  "02_bronze-star.jpg",
+  "03_silver-sequin.jpg",
+  "04_white-halter.jpg",
+  "05_floral-walk.jpg",
+  "06_red-bouquet.jpg",
+  "07_black-gloves.jpg",
+  "08_sammy.jpg",
+];
 
-fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${id}/images`)
-.then(r => r.ok ? r.json() : null)
+Promise.resolve(PHOTOS)
 .then(files => {
-  if (!files) return;
-
-  const imgs = files
-    .filter(f => /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name))
-    .map(f => f.download_url);
+  const imgs = files.map(name => 'images/' + encodeURIComponent(name));
 
   if (!imgs.length) return;
 

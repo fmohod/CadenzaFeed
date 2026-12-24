@@ -131,22 +131,25 @@
 <span>Filed under: Community</span>
 </div>
 
-<!-- Auto slideshow — drop photos into /0006/images/ and they'll appear here automatically. -->
+<!-- Slideshow: the photos in images/, listed in PHOTOS below. -->
 <script>
 (function() {
-const GITHUB_USER = 'fmohod';
-const GITHUB_REPO = 'CadenzaFeed';
-const id = document.querySelector('meta[name="article-id"]')?.content;
-if (!id) return;
+// The photos in images/, in the order they show. Add a line when a photo is added.
+const PHOTOS = [
+  "20231009_203041.jpg",
+  "PSX_20231010_090951.jpg",
+  "PSX_20231010_154752.jpg",
+  "PSX_20231011_104714.jpg",
+  "PSX_20231011_140326.jpg",
+  "PSX_20231011_141310.jpg",
+  "PSX_20231011_144833.jpg",
+  "PSX_20231018_011005.jpg",
+  "PSX_20231019_101410.jpg",
+];
 
-fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${id}/images`)
-.then(r => r.ok ? r.json() : null)
+Promise.resolve(PHOTOS)
 .then(files => {
-  if (!files) return;
-
-  const imgs = files
-    .filter(f => /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name))
-    .map(f => f.download_url);
+  const imgs = files.map(name => 'images/' + encodeURIComponent(name));
 
   if (!imgs.length) return;
 

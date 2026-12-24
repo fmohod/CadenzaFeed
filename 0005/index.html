@@ -134,22 +134,21 @@
 <span>Updated 5:50 PM CDT, July 16, 2025</span>
 </div>
 
-<!-- Auto slideshow — drop photos into /0005/images/ and they'll appear here automatically. -->
+<!-- Slideshow: the photos in images/, listed in PHOTOS below. -->
 <script>
 (function() {
-const GITHUB_USER = 'fmohod';
-const GITHUB_REPO = 'CadenzaFeed';
-const id = document.querySelector('meta[name="article-id"]')?.content;
-if (!id) return;
+// The photos in images/, in the order they show. Add a line when a photo is added.
+const PHOTOS = [
+  "20250713_141433_exported_14408.jpg",
+  "20250713_141504.jpg",
+  "20250713_141625.jpg",
+  "20250713_143007.jpg",
+  "20250713_180704.jpg",
+];
 
-fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${id}/images`)
-.then(r => r.ok ? r.json() : null)
+Promise.resolve(PHOTOS)
 .then(files => {
-  if (!files) return;
-
-  const imgs = files
-    .filter(f => /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name))
-    .map(f => f.download_url);
+  const imgs = files.map(name => 'images/' + encodeURIComponent(name));
 
   if (!imgs.length) return;
 

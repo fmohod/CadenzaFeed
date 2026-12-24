@@ -25,8 +25,12 @@ to 4 digits.
     photo2.jpg
 ```
 
-The homepage, archive, RSS, and game all **auto-discover** the folder. Images load
-dynamically from `images/` — you don't list them anywhere.
+The homepage and the archive read their story list from **`sitemap.xml`**: a story shows
+there once its address, `https://cadenzaarthouse.com/NNNN/`, is in that file, and it
+disappears if the line is lost. The slideshow shows the photos named in the `PHOTOS` list
+in the article's own page, in that order. Neither one asks GitHub for anything: GitHub
+allows 60 of those requests an hour per internet connection, and past that visitors saw
+no stories and no photos.
 
 ---
 
@@ -261,7 +265,7 @@ consistent with slugs (use the same `george-jackson` everywhere).
 - [ ] **GAME META BLOCK present**, with all five required tags.
 - [ ] `game-flavor` has no double quotes.
 - [ ] Slugs are kebab-case and reuse existing ones where they exist.
-- [ ] `thumb.jpg` (or `.png`) present; photos in `images/`.
+- [ ] `thumb.jpg` (or `.png`) present; photos in `images/`, and each one named in the page's `PHOTOS` list.
 - [ ] Prose is inside `<div class="article-body">`.
 - [ ] Italic credit/dateline line is present, and no "About this coverage" note (§2a).
 - [ ] Want it website-only? Set `game-record` to `false`.

@@ -231,12 +231,8 @@
   ═══════════════════════════════════════════════════════ -->
   <script>
     // ============================================================
-    const GITHUB_USER = 'fmohod';
-    const GITHUB_REPO = 'CadenzaFeed';
-    // ============================================================
 
     const BASE_URL = 'https://cadenzaarthouse.com';
-    const API_BASE = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/`;
     const PLACEHOLDER = `${BASE_URL}/assets/placeholder.jpg`;
     const TILE_COUNT = 3;   // stories shown as photo tiles after the featured story
 
@@ -246,12 +242,13 @@
       new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
 
     async function getArticleFolders() {
-      const res = await fetch(API_BASE);
-      if (!res.ok) throw new Error('GitHub API fetch failed');
-      const contents = await res.json();
-      return contents
-        .filter(f => f.type === 'dir' && /^\d{4}$/.test(f.name))
-        .sort((a, b) => b.name.localeCompare(a.name));
+      // The story list is our own sitemap: every published story is in it.
+      const res = await fetch('/sitemap.xml');
+      if (!res.ok) throw new Error('sitemap.xml did not load');
+      const xml = await res.text();
+      const ids = [...xml.matchAll(/<loc>https:\/\/cadenzaarthouse\.com\/(\d{4})\/<\/loc>/g)].map(m => m[1]);
+      if (!ids.length) throw new Error('no stories in sitemap.xml');
+      return [...new Set(ids)].sort((a, b) => b.localeCompare(a)).map(name => ({ name }));
     }
 
     async function getArticleMeta(folder) {
@@ -577,7 +574,8 @@
         renderGlance(allArticles, stats);
         renderProgress(stats);
       } catch (err) {
-        list.innerHTML = `<div class="error-state"><p>⚠ Could not load articles. Check your GITHUB_USER and GITHUB_REPO config.</p></div>`;
+        list.innerHTML = `<div class="error-state"><p>The stories didn't load. Please refresh the page.</p></div>`;
+        document.getElementById('all-subtitle').textContent = '';
         document.getElementById('featured-slot').innerHTML = '';
         document.getElementById('tiles-grid').innerHTML = '';
         document.getElementById('glance-grid').innerHTML = '';

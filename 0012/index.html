@@ -131,22 +131,44 @@
 <span>Filed under: Archive</span>
 </div>
 
-<!-- Auto slideshow — drop photos into /0012/images/ and they'll appear here automatically. -->
+<!-- Slideshow: the photos in images/, listed in PHOTOS below. -->
 <script>
 (function() {
-const GITHUB_USER = 'fmohod';
-const GITHUB_REPO = 'CadenzaFeed';
-const id = document.querySelector('meta[name="article-id"]')?.content;
-if (!id) return;
+// The photos in images/, in the order they show. Add a line when a photo is added.
+const PHOTOS = [
+  "PSX_20220328_215415.jpg",
+  "PSX_20220328_233336.jpg",
+  "PSX_20220329_112107.jpg",
+  "PSX_20220329_112248.jpg",
+  "PSX_20220329_122055.jpg",
+  "PSX_20220329_130614.jpg",
+  "PSX_20220329_132014.jpg",
+  "PSX_20220329_135831.jpg",
+  "PSX_20220329_135952.jpg",
+  "PSX_20220329_144549.jpg",
+  "PSX_20220329_153344.jpg",
+  "PSX_20220329_165536.jpg",
+  "PSX_20220329_170332.jpg",
+  "PSX_20220329_170616.jpg",
+  "PSX_20220329_171531.jpg",
+  "PSX_20220329_183655.jpg",
+  "PSX_20220329_183905.jpg",
+  "PSX_20220329_190541.jpg",
+  "PSX_20220329_194950.jpg",
+  "PSX_20220329_200058.jpg",
+  "PSX_20220330_011935.jpg",
+  "PSX_20220331_180901.jpg",
+  "PSX_20220331_181557.jpg",
+  "PSX_20230511_233018.jpg",
+  "PSX_20230511_233911.jpg",
+  "PSX_20230511_235858.jpg",
+  "PSX_20230512_001201.jpg",
+  "PSX_20230512_175859.jpg",
+];
 
-fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${id}/images`)
-.then(r => r.ok ? r.json() : null)
+Promise.resolve(PHOTOS)
 .then(files => {
-  if (!files) return;
-
-  const imgs = files
-    .filter(f => /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name))
-    .map(f => f.download_url);
+  const imgs = files.map(name => 'images/' + encodeURIComponent(name));
 
   if (!imgs.length) return;
 
