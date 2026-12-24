@@ -392,7 +392,7 @@
       </tbody>
     </table>
 
-    <p>The flat 30 cents is why there is no five-dollar button: on five dollars it is 9% before the percentage even starts. Twenty-five is where the loss gets reasonable, so that is the smallest amount we ask for. Everybody cannot give twenty-five dollars, and that is fine. Play the game, share the page, and put your money toward something more important. We are not trying to squeeze anyone; we just do not want to lose good money to fees that cannot be avoided.</p>
+    <p>The flat 30 cents is why there is no five-dollar button: on five dollars, Square's whole fee comes to about 9%. Twenty-five is where the loss gets reasonable, so that is the smallest amount we ask for. Everybody cannot give twenty-five dollars, and that is fine. Play the game, share the page, and put your money toward something more important. We are not trying to squeeze anyone; we just do not want to lose good money to fees that cannot be avoided.</p>
 
     <ul>
       <li><strong>Three student flutes</strong>, one order, about $332 with shipping and tax at the September price, bought when the goal is met.</li>
@@ -462,13 +462,8 @@
   document.getElementById('cmp-goal').textContent = money(goal);
   document.getElementById('cmp-bar-fill').style.width = pct + '%';
   document.getElementById('cmp-bar').setAttribute('aria-valuenow', pct);
-  if (c.objective && c.objective.count) {
-    const per = goal / c.objective.count;
-    const n = Math.min(c.objective.count, Math.floor(raised / per));
-    document.getElementById('cmp-units').textContent = `${n} of ${c.objective.count} ${c.objective.label}${c.objective.count === 1 ? '' : 's'}`;
-  } else {
-    document.getElementById('cmp-units').textContent = pct + '%';
-  }
+  // The flutes are bought as one order when the goal is met, so this shows money, never a count of flutes.
+  document.getElementById('cmp-units').textContent = pct + '% of the goal';
   const st = document.getElementById('cmp-status');
   st.textContent = c.status === 'funded' ? 'Funded' : c.status === 'closed' ? 'Closed' : 'Active';
   st.className = 'cmp-status ' + c.status;

@@ -17,8 +17,8 @@ campaign (0001, the Cadenza Arthouse Instrument Library).
 ## 1. What a campaign is
 
 A campaign is a **story with a number on it**: a concrete objective, a first-person account of
-why it matters, and Square checkout links that let a stranger put money on it without leaving
-the page. It is an **appeal, not reporting** — every campaign page says so in its meta line
+why it matters, and Square checkout links that let a stranger put money on it. The
+buttons open Square's own checkout page. It is an **appeal, not reporting** — every campaign page says so in its meta line
 (`Campaign · first-person appeal`) and in its closing note, so a reader never mistakes it for
 journalism (CAS §12.6, type of work).
 
@@ -136,7 +136,7 @@ Copy `0001/index.html` and change the content. The page is:
 
 1. Kicker (`Campaign NNNN · <program>`), headline, lede, meta line — the meta line **must**
    carry `Campaign · first-person appeal` (or another honest type), the author, and the start date.
-2. **The goal block above the fold** — raised, goal, unit count, progress bar, status, "Figures as of".
+2. **The goal block above the fold** — raised, goal, percent of the goal (never a count of units; those come only from `outcomes[]`), progress bar, status, "Figures as of".
 3. **The give tiers** — one `<a class="cmp-tier">` per Square link. A stranger must be able to
    give from this block without scrolling past it.
 4. The story, in `.cmp-story`. Headed sections; the author's own observations; no claim that
@@ -247,7 +247,7 @@ same call the homepage uses for articles), falling back to probing `0001/campaig
   after checkout"), which shows the page's thank-you note.
 - **A tier may let the giver type the amount** (a Dashboard "Accept a donation" link). Its
   `amount_cents` is `null`; the ingest takes the amount from the order.
-  0001's minimum is $25 (owner, 2026-09-25: the flat 30 cents loses 9% of a $5 gift); the page says
+  0001's minimum is $25 (owner, 2026-09-25: Square's whole fee takes about 9% of a $5 gift); the page says
   so, and the Dashboard link's minimum, where Square offers one, should agree.
 - **Every published link is registered** in `F:\Media\registry\square_links.yaml` and
   **fresh-visitor tested** before it goes live: it resolves to a `/checkout/` URL and, opened in a
