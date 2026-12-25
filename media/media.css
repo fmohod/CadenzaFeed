@@ -401,6 +401,11 @@ body.media-body { background: #0D0D0D; color: #F0EDE6; }
   transition: border-color 0.2s;
 }
 
+/* A video's own picture has a black band above and below it. The picture sits
+   a little high in the card, so the top band stays out of sight and the bottom
+   one falls behind the words. */
+.hero-card { background-position: center 76%; }
+
 .hero-card:hover { border-color: #C9A26B; }
 
 .hero-inner {
