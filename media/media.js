@@ -5,7 +5,7 @@
    Nothing here streams. Each channel is a lineup of published
    YouTube videos that loops forever against a fixed epoch, so
    every visitor computes the same "what is on right now" from
-   the clock alone — no server, no state. Nothing loads from
+   the clock alone — no server, no state. No video loads from
    YouTube until someone clicks; until then the page is poster
    images and arithmetic.
 
