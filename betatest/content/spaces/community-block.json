@@ -6,7 +6,7 @@
   "theme": "station",
   "canon": "fiction",
   "neighborhood": "orbit",
-  "_note": "Was 'Third Ward — Community Block', a hand-authored fictional street. Owner ruling, log 20260912-02: for his privacy the player's home leaves Third Ward for a space station in orbit, and this block becomes that station — 'a small, small mini town, like a forward operating base orbiting the Earth' with a campus — so the layout stays as it was and the theme changes. The id is kept so saves standing here still resolve.",
+  "_note": "The Station — a small orbital forward base with a campus; the exterior block outside the player's home. The original id is kept so existing saves resolve.",
   "map": [
     "GGGGTGGGGGGGGGGGGGGGGTGGGGGGGG",
     "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
