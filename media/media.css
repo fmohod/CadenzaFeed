@@ -558,11 +558,10 @@ body.media-body { background: #0D0D0D; color: #F0EDE6; }
 
 
 /* ── MEDIA PAGE · APP VIEW ───────────────────────────────────
-   The phone streaming-app shape (modeled on the Netflix
-   screenshots): app bar with the master logo, filter
+   The phone streaming-app shape: app bar with the master logo, filter
    chips, a portrait billboard with the brand mark in its corner,
    rows of portrait cards with badges and progress, and a floating
-   bottom tab bar. Gold where the reference is red. */
+   bottom tab bar. */
 .app {
   max-width: 640px;
   margin: 0 auto;
