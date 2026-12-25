@@ -1034,6 +1034,7 @@ body.media-body { background: #0D0D0D; color: #F0EDE6; }
 .mx-brand-name {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 1.75rem;
+  font-weight: 400;
   letter-spacing: 0.1em;
   line-height: 1;
   white-space: nowrap;
