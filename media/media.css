@@ -1,10 +1,9 @@
 /* ============================================================
    MEDIA PAGE -- cadenzaarthouse.com/media/
-   Ported 2026-10-08 from Modelauctions-site/style.css (section MEDIA PAGE
-   and MEDIA PAGE - APP VIEW). The engine is mirrored between the two sites:
+   The engine is mirrored between this site and modelauctions.net:
    see media/README.md before changing either copy.
-   The main site is light; this page is a dark "screening room" and, since
-   2026-10-09, it is a page of its own: it does not wear the news masthead or
+   The main site is light; this page is a dark "screening room" and
+   a page of its own: it does not wear the news masthead or
    footer (the section "THE PAGE'S OWN CHROME" at the end is its own slim bar,
    menu and footer, and belongs to this site only). Accent: the site's bronze,
    lightened for near-black (#C9A26B on #0D0D0D is about 8:1). Everything
@@ -1180,8 +1179,8 @@ html.mx-open .mx-drawer { transform: none; visibility: visible; transition: tran
   .mx-brand-co { display: none; }
   .mx-brand-mark { width: 44px; height: 22px; }
 
-  /* the poster is only ~210px tall on a phone: the play button used to sit on top of the title.
-     Lift it into the upper half and shrink the type a little so the two never overlap. */
+  /* the poster is only ~210px tall on a phone: lift the play button into the upper half
+     and shrink the type a little so it never overlaps the title. */
   .poster-play { top: 28%; width: 52px; height: 52px; font-size: 1.1rem; }
   .poster-text { left: 16px; right: 16px; bottom: 16px; }
   /* two lines at most, so a long title can never grow up into the play button */
