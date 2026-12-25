@@ -557,6 +557,27 @@ body.media-body { background: #0D0D0D; color: #F0EDE6; }
 }
 
 
+/* Words over a picture. A dark shade starts just above the first line of
+   words and runs to the bottom of the frame, so the words read on any
+   picture, however bright; above it the picture stays clear. The shade is
+   tied to the words, so it follows them when a title takes more lines. */
+.poster-text, .app-billboard-text, .hero-inner > *, .app-card-title { z-index: 0; }
+.hero-inner > * { position: relative; }
+.poster-live { z-index: 1; }   /* the label keeps its gold when a long title brings the shade up to it */
+.poster-text::before,
+.app-billboard-text::before,
+.hero-inner > :first-child::before,
+.app-card-title::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -40px; right: -40px;
+  top: -32px;
+  height: 1400px;
+  background: linear-gradient(to bottom, rgba(13,13,13,0) 0, rgba(13,13,13,0.88) 32px, rgba(13,13,13,0.88) 100%);
+  pointer-events: none;
+}
+
 /* ── MEDIA PAGE · APP VIEW ───────────────────────────────────
    The phone streaming-app shape: app bar with the master logo, filter
    chips, a portrait billboard with the brand mark in its corner,
