@@ -558,8 +558,6 @@ main {
 /* ============================================================
    ARTICLE PAGES
    This is the single source of truth for every /000X/index.html.
-   Previously these classes had NO rules at all — every article
-   was riding on bare body defaults. This is what was missing.
    ============================================================ */
 
 .article-header-bar {
@@ -712,10 +710,8 @@ main {
 
 
 /* ── AUTO SLIDESHOW (shared) ──────────────────────────────────
-   Was previously pasted as an inline <style> block into every
-   single article, drifting out of sync between them. Lives here
-   now — articles only need the <meta name="article-id"> tag and
-   the <script> block, no CSS. */
+   Shared by every article: a page needs only the <meta name="article-id">
+   tag and the <script> block, no CSS of its own. */
 .slideshow-wrap {
   width: 100%;
   margin: 32px 0 40px;
