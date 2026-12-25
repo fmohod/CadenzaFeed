@@ -16,7 +16,6 @@ class ArchiveTerminal {
     this._openedAt = 0;
     this._galleryCache = new Map();
     this._recordCache = new Map();
-    this.GITHUB = 'https://api.github.com/repos/fmohod/CadenzaFeed/contents';
     this._injectStyles();
     this._build();
     this._onKey = this._onKey.bind(this);
@@ -214,12 +213,17 @@ class ArchiveTerminal {
 
   async _fetchGallery(articleId) {
     try {
-      const res = await fetch(`${this.GITHUB}/${articleId}/images`);
+      // Each article names its own photos in a PHOTOS array (its slideshow
+      // block). Read that list instead of asking GitHub for the folder.
+      const res = await fetch(`/${articleId}/index.html`, { cache: 'no-cache' });
       if (!res.ok) return [];
-      const files = await res.json();
-      return files
-        .filter(f => /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name))
-        .map(f => ({ name: f.name, url: f.download_url }));
+      const html = await res.text();
+      const m = html.match(/const\s+PHOTOS\s*=\s*\[([\s\S]*?)\]/);
+      if (!m) return [];
+      return [...m[1].matchAll(/["']([^"']+)["']/g)]
+        .map(x => x[1])
+        .filter(f => /\.(jpg|jpeg|png|webp|gif)$/i.test(f))
+        .map(f => ({ name: f, url: `/${articleId}/images/${encodeURIComponent(f)}` }));
     } catch (e) { return []; }
   }
 

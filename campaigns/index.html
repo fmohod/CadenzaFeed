@@ -114,29 +114,30 @@
 
 <script>
 (async function () {
-  // Discovers campaigns/NNNN/ folders through the GitHub contents API, the same
+  // Discovers campaigns/NNNN/ folders from our own sitemap.xml, the same
   // way the homepage discovers article folders, then reads each campaign.json
   // (the canonical record — see CAMPAIGNS.md) to build the cards.
-  const GITHUB_USER = 'fmohod', GITHUB_REPO = 'CadenzaFeed';
   const grid = document.getElementById('cmp-grid');
   const money = c => '$' + Math.round(c / 100).toLocaleString('en-US');
 
   async function folders() {
+    // Our own sitemap.xml lists every published campaign; read it, the same way
+    // the homepage reads its story list. No request leaves the site.
     try {
-      const r = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/campaigns`);
-      if (!r.ok) throw new Error('api');
-      const j = await r.json();
-      return j.filter(f => f.type === 'dir' && /^\d{4}$/.test(f.name)).map(f => f.name).sort().reverse();
-    } catch (e) {
-      // API unavailable or rate-limited: probe sequentially from 0001 until a miss.
-      const out = [];
-      for (let i = 1; i < 50; i++) {
-        const id = String(i).padStart(4, '0');
-        try { const r = await fetch(`${id}/campaign.json`, { method: 'HEAD' }); if (!r.ok) break; out.push(id); }
-        catch { break; }
-      }
-      return out.reverse();
+      const res = await fetch('/sitemap.xml', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('sitemap.xml did not load');
+      const xml = await res.text();
+      const ids = [...xml.matchAll(/<loc>https:\/\/cadenzaarthouse\.com\/campaigns\/(\d{4})\/<\/loc>/g)].map(m => m[1]);
+      if (ids.length) return ids.sort().reverse();
+    } catch (e) {}
+    // Fallback: probe sequentially from 0001 until a miss.
+    const out = [];
+    for (let i = 1; i < 50; i++) {
+      const id = String(i).padStart(4, '0');
+      try { const r = await fetch(`${id}/campaign.json`, { method: 'HEAD' }); if (!r.ok) break; out.push(id); }
+      catch { break; }
     }
+    return out.reverse();
   }
 
   function card(c) {

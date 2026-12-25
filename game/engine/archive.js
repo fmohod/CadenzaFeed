@@ -21,8 +21,6 @@ class Archive {
     this.relationships = [];
     this.loaded = false;
     this.errors = [];
-    this.GITHUB_USER = 'fmohod';
-    this.GITHUB_REPO = 'CadenzaFeed';
 
     // Where the article archive lives. '' = same-origin root, so the app reads
     // local files locally and deployed files in production — and stays correct
@@ -60,19 +58,19 @@ class Archive {
     return true;
   }
 
-  // Dynamic discovery: GitHub API → localStorage cache → manifest fallback.
+  // Dynamic discovery: our own sitemap.xml → localStorage cache → manifest fallback.
   // The engine never knows that "0008" exists — it asks what's there.
   async _discoverRecordIds() {
     const cacheKey = 'cadenza-record-ids';
 
+    // Our sitemap.xml lists every published record; read it instead of asking
+    // GitHub, so nothing leaves the site.
     try {
-      const apiUrl = `https://api.github.com/repos/${this.GITHUB_USER}/${this.GITHUB_REPO}/contents/`;
-      const res = await fetch(apiUrl);
+      const res = await fetch('/sitemap.xml', { cache: 'no-cache' });
       if (res.ok) {
-        const items = await res.json();
-        const ids = items
-          .filter(i => i.type === 'dir' && /^\d{4}$/.test(i.name))
-          .map(i => i.name)
+        const xml = await res.text();
+        const ids = [...xml.matchAll(/<loc>https:\/\/cadenzaarthouse\.com\/(\d{4})\/<\/loc>/g)]
+          .map(m => m[1])
           .sort();
         if (ids.length) {
           try { localStorage.setItem(cacheKey, JSON.stringify(ids)); } catch (e) {}
@@ -80,7 +78,7 @@ class Archive {
         }
       }
     } catch (e) {
-      this.errors.push(`ARCHIVE WARNING: Folder discovery via API failed — ${e.message}. Using fallback.`);
+      this.errors.push(`ARCHIVE WARNING: sitemap discovery failed — ${e.message}. Using fallback.`);
     }
 
     // Cached list from a previous successful discovery
