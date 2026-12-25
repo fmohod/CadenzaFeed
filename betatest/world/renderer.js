@@ -72,7 +72,7 @@ class Renderer {
         // Things on the map, in y order so nearer things draw over farther ones.
         const figures = [];
         for (const i of space.interactables) figures.push({ y: i.y, draw: () => this.drawInteractable(ctx, i, i.x * ts - cam.x, i.y * ts - cam.y, ts) });
-        // The one ship, parked at this place's ramp (owner, log 20260914-01). It
+        // The one ship, parked at this place's ramp. It
         // hovers over the road north of the sign, so it sorts just ahead of the
         // sign: the sign and anyone south of it draw over the ramp's foot.
         if (scene.ship) {
@@ -85,7 +85,7 @@ class Renderer {
             const nx = (typeof n.px === 'number' ? n.px : n.x), ny = (typeof n.py === 'number' ? n.py : n.y);
             figures.push({ y: ny, draw: () => this.drawActor(ctx, nx * ts - cam.x, ny * ts - cam.y, ts, n.facing, n.def.sprite || {}, !!n.moving, !!n.fluteUp) });
         }
-        // The other Watchers of a local party (owner, log 20260923-03): faint,
+        // The other Watchers of a local party: faint,
         // in the same room and time, never solid, never spoken to.
         for (const o of scene.others || []) {
             figures.push({ y: o.y, draw: () => { ctx.save(); ctx.globalAlpha = 0.6; this.drawActor(ctx, o.x * ts - cam.x, o.y * ts - cam.y, ts, o.facing, { critter: o.avatar, color: '#9fb4d8' }, false); ctx.restore(); } });
@@ -207,7 +207,7 @@ class Renderer {
         ctx.fillStyle = g; ctx.fillRect(0, H * 0.82, W, H * 0.18);
     }
 
-    // The station (owner, log 20260912-02): the same tile codes as a street,
+    // The station: the same tile codes as a street,
     // read as decks, corridors and a greenhouse, with space where a street has
     // nothing. Walkability is the code's, unchanged; this is only the picture.
     // Returns false for any code it does not restyle, so the street painter
@@ -327,8 +327,8 @@ class Renderer {
             ctx.fillStyle = '#6e1f2e'; ctx.fillRect(-0.3 * v, -1.5 * v, 0.8 * v, 4.5 * v);
         }
         if (sprite.outfit === 'suit') {
-            // The business-suit version (owner, log 20260925-07), drawn over the
-            // shared body until the production suit art arrives: jacket, collar, tie.
+            // The business-suit version, drawn over the shared body until the
+            // production suit art arrives: jacket, collar, tie.
             const v = r / 8;
             ctx.fillStyle = '#2b3550'; ctx.fillRect(-6.5 * v, -1.5 * v, 8.5 * v, 5.5 * v);
             ctx.fillStyle = '#f2f0ea'; ctx.fillRect(0.6 * v, -1.5 * v, 1.6 * v, 2.2 * v);
@@ -345,8 +345,8 @@ class Renderer {
     }
 
     // A sprite SHEET: 4 rows (down, up, left, right) x 4 frames (idle, step A,
-    // step B, flute up), `fw` x `fh` each. Randy walks upright this way (owner,
-    // log 20261006-01); the production art replaces the PNG file for file.
+    // step B, flute up), `fw` x `fh` each. Randy walks upright this way; the
+    // production art replaces the PNG file for file.
     drawSheetSprite(ctx, sx, sy, ts, facing, sprite, moving, fluteUp) {
         this._images = this._images || new Map();
         let img = this._images.get(sprite.sheet);

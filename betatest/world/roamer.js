@@ -1,13 +1,13 @@
 // Roamer — an NPC that is nowhere in particular and everywhere now and then.
 //
-// Owner ruling, log 20260925-07, for Randy Boy: "an NPC that just casually
-// walks around the world, every now and again he might lift his flute up and
-// play something, and then continue to walk around ... he'll disappear at
-// random and leave the room ... just a wandering entity NPC." Any NPC whose
+// The design, for Randy Boy: an NPC that just casually walks around the world,
+// every now and again lifting his flute up and playing something, then
+// continuing to walk around; he'll disappear at random and leave the room —
+// just a wandering entity NPC. Any NPC whose
 // definition carries `wander` is one of these. It is not placed in any space;
 // it turns up in whichever room the player is in, walks a step at a time on
 // walkable tiles, plays now and then, and leaves. Talking to it (version one,
-// his instruction: no dialogue yet) gets a look, a tune, and it walks on.
+// no dialogue yet) gets a look, a tune, and it walks on.
 const rand = (lo, hi) => lo + Math.random() * (hi - lo);
 const ROAM_STEP_SECONDS = 0.26;
 

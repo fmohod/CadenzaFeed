@@ -1,7 +1,7 @@
 // WeatherService — real weather at a real place, for the visitor's browser.
 //
-// Owner, 2026-09-03: "if i load the game right now it should match the weather
-// of the location in the game to what's happening IRL."
+// If you load the game right now it should match the weather of the location
+// in the game to what's happening IRL.
 //
 // This asks Open-Meteo (https://open-meteo.com, free, no key, CC BY 4.0 —
 // "Weather data by Open-Meteo.com") for the CURRENT conditions at a space's

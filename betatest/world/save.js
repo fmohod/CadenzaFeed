@@ -54,10 +54,10 @@ class SaveLog {
 
     // Rebuild derived flags from the log. Deterministic: same log → same flags.
     replay() {
-        // `unlocked` starts with Rocco (the first character everyone gets, his
-        // ruling); an arc's completion adds its animal. `quests` is id -> {step, done}.
-        // `news` is what the desk has read in this save (owner, log 20261007-01: everyone saw it).
-        // `shipTime` counts the times the clocks were set from the ship's cockpit (built 2026-11-08).
+        // `unlocked` starts with Rocco (the first character everyone gets); an
+        // arc's completion adds its animal. `quests` is id -> {step, done}.
+        // `news` is what the desk has read in this save (everyone saw it).
+        // `shipTime` counts the times the clocks were set from the ship's cockpit.
         const flags = { visited: new Set(), talked: new Set(), terminalOpened: false, quests: {}, unlocked: new Set(['rocco']), news: { seen: new Set(), count: 0 }, shipTime: 0 };
         for (const ev of this.data.events) {
             if (ev.type === 'SpaceEntered' && ev.id) flags.visited.add(ev.id);

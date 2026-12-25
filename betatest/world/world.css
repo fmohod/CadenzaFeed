@@ -169,7 +169,7 @@ body.controls-idle #touch { opacity: 0.35; }
 
 #fatal[hidden], #dialogue[hidden], #touch[hidden], #dev-badge[hidden], #cain-overlay[hidden], #title[hidden] { display: none; }
 
-/* The title: loading screen, then the menu (owner, log 20260926-01). */
+/* The title: loading screen, then the menu. */
 #title {
     position: fixed;
     inset: 0;
@@ -242,7 +242,7 @@ body.title-open #hud, body.title-open #dialogue, body.title-open #touch { displa
 }
 #cain-leave:hover, #cain-leave:active { opacity: 1; background: rgba(32,194,14,0.12); }
 
-/* The news desk (owner, log 20261007-01): picture-in-picture at the top right,
+/* The news desk: picture-in-picture at the top right,
    the world keeps moving underneath. Slides in from the right, out the same way. */
 #news {
     position: fixed;

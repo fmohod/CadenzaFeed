@@ -1,16 +1,16 @@
 // QuestRunner — a storyline as data, played through the rooms, tracked in the save.
 //
-// Owner, 2026-09-26: "story structure ideas that we can have the characters play
-// through via dialogue boxes and scripts and things that they interact with, and
-// their progress can be tracked so that they can move through the entire
-// storyboard." A quest (content/quests/<id>.json) is a list of steps on Dan
+// The design: story structure ideas that the characters play through via
+// dialogue boxes and scripts and things they interact with, and their progress
+// is tracked so they can move through the entire storyboard. A quest
+// (content/quests/<id>.json) is a list of steps on Dan
 // Harmon's circle; each step has one objective — talk to an NPC, examine a
 // thing, or enter a room — and the lines that play when it is met. Placements
 // put NPCs into rooms for a range of steps, so a litter can appear at Find and
 // go at Suffer. Progress is three save events (QuestStarted, QuestStep,
 // QuestDone) replayed on load like everything else, so a reload lands on the
 // same step in the same room, and a finished arc unlocks its animal in the
-// mirror (his ruling). Watchers play AS the animal: `play_as` swaps the avatar
+// mirror. Watchers play AS the animal: `play_as` swaps the avatar
 // for the quest's length and gives it back after.
 class QuestRunner {
     constructor(engine) {
@@ -142,9 +142,9 @@ class QuestRunner {
 
 // ResumeCode — progress that survives coming back, with no account anywhere.
 //
-// Owner, 2026-09-26: "we have to figure out a way that players don't lose their
-// progress when they come back" — and Watchers have no accounts. So: a code, the
-// way games did it before the internet. It carries the player's checkpoint and
+// Players must not lose their progress when they come back — and Watchers have
+// no accounts. So: a code, the way games did it before the internet. It carries
+// the player's checkpoint and
 // the DERIVED flags (rooms seen, NPCs talked to, quests, unlocked animals), not
 // the event log, so it stays short. `UB1-<check>-<payload>`; the check is six
 // base-36 characters of FNV-1a over the payload, so a typo is refused rather

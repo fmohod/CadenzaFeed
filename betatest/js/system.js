@@ -1,6 +1,6 @@
 // CAIN OS — TerminalOS (Core Engine: screen stack + input dispatch)
 //
-// Two ways to run, one implementation (Machine Head / dev concurrence, 2026-09-03):
+// Two ways to run, one implementation:
 //
 //   STANDALONE  new TerminalOS('cain-os-display')
 //               CAIN owns the document: it binds keydown/click itself, exactly as
@@ -105,8 +105,8 @@ class TerminalOS {
                 return;
             }
             // Nothing focusable on this screen (the boot sequence): let the
-            // screen itself see the key. Before 2026-09-03 this returned early
-            // and "Press ENTER to skip" never worked.
+            // screen itself see the key. Returning early here would mean
+            // "Press ENTER to skip" never works.
         }
 
         if (currentScreen && typeof currentScreen.onKey === 'function') {

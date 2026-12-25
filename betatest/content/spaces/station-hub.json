@@ -6,7 +6,7 @@
   "theme": "station",
   "canon": "fiction",
   "neighborhood": "orbit",
-  "_note": "Owner, log 20261006-01: 'the space station can be like a transportation hub ... walk off screen to a next screen'. The hall is attached to the deck's west edge the way the garden deck is attached to its east edge. Its boards are screens of type 'screen' with a feed (see world/boards.js): outside data drawn in-world (log 20261007-01), never a web page in the game. Built 2026-11-10.",
+  "_note": "The space station works as a transportation hub — walk off screen to a next screen. The hall is attached to the deck's west edge the way the garden deck is attached to its east edge. Its boards are screens of type 'screen' with a feed (see world/boards.js): outside data drawn in-world, never a web page in the game.",
   "map": [
     "WWWWWWWWWWWWWWW",
     "WWWWWWWWWWWWWWW",

@@ -1,9 +1,8 @@
 // Boards — the Station's transit hall screens: outside data drawn in-world.
 //
-// Owner, log 20261006-01: "the space station can be like a transportation hub
-// ... walk off screen to a next screen"; and log 20261007-01 (item 26 of the
-// backlog): the site ticker and other feeds rendered graphically, not as a
-// web page in the game. The hall (content/spaces/station-hub.json) is the
+// The space station is a transportation hub: walk off screen to a next screen.
+// The site ticker and other feeds are rendered graphically, not as a web page
+// in the game. The hall (content/spaces/station-hub.json) is the
 // screen attached to the deck's west edge, the way the garden is attached to
 // its east edge; this file is what its boards say.
 //

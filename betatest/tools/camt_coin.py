@@ -1,7 +1,6 @@
 """camt_coin.py - the CAMT NPC's coin: the real Cadenza Arthouse logo stamped on a gold coin.
 
-Owner, log 20260912-02: the studio's tools as a character on the station, "the actual
-Cadenza Arthouse logo looking like a coin". Reads F:\\Apps\\Libraries\\assets\\logo.png
+The studio's tools as a character on the station: the Cadenza Arthouse logo rendered as a coin. Reads F:\\Apps\\Libraries\\assets\\logo.png
 (the master logo, never redrawn by hand), keys out its white background, scales the ink
 to the coin face and writes content/sprites/camt-coin.png. Rerun after a logo change.
 

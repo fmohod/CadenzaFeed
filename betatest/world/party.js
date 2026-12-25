@@ -1,8 +1,8 @@
 // Party — up to four Watchers on one Wi-Fi, seeing each other move.
 //
-// Owner ruling, log 20260923-03: "four people can exist within Universe B
-// locally at the same time ... no communication, maybe they can only
-// communicate with NPCs." This module does exactly that and no more. It only
+// The design: four people can exist within Universe B locally at the same
+// time, with no communication — maybe they can only communicate with NPCs.
+// This module does exactly that and no more. It only
 // wakes up when the page was served by CAMT's party door (jobs\party.py),
 // which answers /party/info; on the public site that path is a 404 and the
 // game is single-player as before. Joined, it posts where you are ten times a

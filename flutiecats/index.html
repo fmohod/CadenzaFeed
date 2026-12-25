@@ -307,7 +307,7 @@ const stats = new Map();          // midi -> array of tts ms (flute source only)
 // own voice lands in the stats as phantom E4/F4 rows if nothing marks it.
 let SPEAKING=false, SPEAK_UNTIL=0;
 
-// Mic mute -- his phone test, 2026-09-08: in tap mode, a stray whistle
+// Mic mute: in tap mode, a stray whistle
 // or ambient tone off to the side can seize the controls mid-tap. One
 // tap on the 🎤 drops every microphone-sourced event at the bus; the
 // keyboard and touch oracles keep their own lanes. The detector still
@@ -315,7 +315,7 @@ let SPEAKING=false, SPEAK_UNTIL=0;
 let MIC_MUTED = false;
 let MIC_SENS_DB = 0;               // noise gate: dB added to the level floor
 
-function emit(ev){                 // MusicalEvent, per 20260828-02
+function emit(ev){                 // MusicalEvent
   if (MIC_MUTED && ev.source !== "keyboard" && ev.source !== "touch")
     return;                        // muted: the mic doesn't get a vote
   ev.seq = ++SEQ;
@@ -354,9 +354,9 @@ const EV_TAPS = [];
 const EVENTS_HIST = [];
 // The tuner's own lane: an attack the detector gave up (attemptFailed, in
 // the flight-rules block), with the cents it measured. The out-of-tune cue
-// (log 20260911-06) needs exactly the attempts that failed BECAUSE they were
+// needs exactly the attempts that failed BECAUSE they were
 // out of tune, and those never commit a "stable". It is a measurement for
-// the tuner, NOT a MusicalEvent: work log 20260828-02 section 3 keeps the
+// the tuner, NOT a MusicalEvent: keeping the
 // event stream clean ("frames carry it"), so it never passes emit() -- the
 // event log, saved sessions, the drill and flight never see it.
 const FAILED_ATTACK_TAPS = [];
@@ -443,7 +443,7 @@ function stepStateMachine(f){
     // SILENT even while sound continues; the next voiced frame re-onsets
     // with a fresh clock, so tts stays an honest onset->commit measure.
     if ((t - SM.attack_t) > CFG.max_attack_ms){
-      // Given up. The tuner hears what the attack measured: log 20260911-06's
+      // Given up. The tuner hears what the attack measured: the
       // cue counts exactly the attempts that fail out of tune. A tone still
       // sounding re-onsets at once, and that is the same attempt sounding on.
       failedAttack(attemptFailed(SM.attempt, CFG.stable_frames_N));
@@ -638,10 +638,10 @@ function analyse(endAbs){
       f0=null; midi=null; cents=null; clarity=0;
     }
   }
-  // MIC_SENS_DB is the teacher's noise gate (his class debrief, logs
-  // 20260909-05/-07: the AC unit and back-row chatter were triggering
-  // players). It RAISES the level floor without touching the canonical
-  // CFG dial, so the config panel and the slider stay independent.
+  // MIC_SENS_DB is the teacher's noise gate: the AC unit and back-row
+  // chatter were triggering players. It RAISES the level floor without
+  // touching the canonical CFG dial, so the config panel and the slider
+  // stay independent.
   const voiced = f0!=null && clarity>=CFG.clarity_floor &&
                  level_db>=CFG.level_floor_db + MIC_SENS_DB;
   if (voiced) tone = toneMetric(AWIN, W, f0);
@@ -685,7 +685,7 @@ class Tap extends AudioWorkletProcessor {
 registerProcessor("camt-flute-tap", Tap);
 `;
 
-// Which microphone listens is a CHOICE (owner, 2026-09-09): Bluetooth
+// Which microphone listens is a CHOICE: Bluetooth
 // earbuds default the whole call path to their own tinny mic and drag
 // the audio stack into laggy call mode. Picking the phone's built-in
 // mic keeps earbuds as OUTPUT only -- music stays hi-fi, the flute goes
@@ -784,7 +784,7 @@ if (navigator.mediaDevices && navigator.mediaDevices.addEventListener)
 // body flag in) hides the detector panels, so its "Keyboard oracle" button
 // can't be pressed and a keyboard could not fly there at all. Keys are
 // simply ON on that face: everything the flute can do, a keyboard must do
-// too (owner's hard requirement, 2026-08-28). Typing in an input never
+// too. Typing in an input never
 // reaches the oracle (the tagName test below; the initials box also stops
 // its own keys). Octave shift stays a lab tool: on the play face z and x
 // do nothing, so a stray key can't silently move a player off the laser's
@@ -840,16 +840,16 @@ window.addEventListener("blur", () => {
 });
 
 /* --------------------------------------------- boot: the scene engine */
-/* Machine Head's five-scene proposal (his chat, 2026-09-08), built as
+/* The five-scene boot sequence, built as
    DATA on the existing canvas per the standing cutscene ruling: INTRO
    (still panels + typewriter + music) -> TITLE (logo + beat-pulsed
    PRESS START) -> SELECT (the existing screen; title music rides under
    it) -> TRANSITION (a fade) -> GAME. First visit gets the full
    presentation; after that, boot opens at the title. Any input advances
    a panel; input at the title starts. Story stays deliberately light --
-   panels set mood, not plot, until the owner writes the real one. */
+   panels set mood, not plot, until the real story is written. */
 
-// Music slots. Loop points come from HIS music maps (menu 34): a tap
+// Music slots. Loop points come from the music maps (menu 34): a tap
 // labeled "loop" is the repeat sign -- play from the top, loop that
 // region forever, sample-accurate. /music-map.json carries the marks.
 const MUSIC = {
@@ -913,8 +913,8 @@ function stopMusic(fadeS){
   } catch(e){}
 }
 
-// Intro panels: a FILM cut to the owner's cue sheet for "opening
-// sequence.mp3" (his ears, 2026-09-08). Soft theme alone to 16.132s;
+// Intro panels: a FILM cut to the cue sheet for "opening
+// sequence.mp3". Soft theme alone to 16.132s;
 // snare paradiddle sneaks in there; the theme repeats at 19.549s with a
 // driving pulse rising the whole time; at 35.241s the theme stops and
 // only the pulse swells -- dread -- until the bass DROPS at 43.278s (the
@@ -1221,14 +1221,13 @@ window.addEventListener("keydown", e => {
     bootReplayIntro();
   else bootAdvance();
 });
-// The flute has NO vote outside a run (owner's ruling after his phone
-// test, 2026-09-08): boot and select are touch/key territory -- phones
+// The flute has NO vote outside a run: boot and select are touch/key territory -- phones
 // are the main stage, and a speaker's own soundtrack must never turn
 // the pages. Mic events first matter when a game phase is live.
 
 /* ---------------------------------------------------------- touch oracle */
-/* The third input, for phones and for anyone who can't sound a note yet
-   (owner, 2026-09-07). Touch-and-hold IS a sustained note: pointerdown
+/* The third input, for phones and for anyone who can't sound a note yet.
+   Touch-and-hold IS a sustained note: pointerdown
    emits onset+stable, release emits release -- through the SAME event
    bus as the flute and keyboard, so flight lifts while a finger is
    down and any death screen restarts on a tap. Pitch modes are safely
@@ -1510,8 +1509,7 @@ $("btn-save").onclick = () => saveSession("button");
 // difficulty setting.
 const GK = { gravity: 1150, lift: -1350, maxVy: 460, speed: 265,
              gapFrac: 0.34, obsEveryS: 1.9, obsW: 64, catR: 24 };
-             // speed 230 -> 265, owner 2026-09-07: "make it go a little
-             // faster" after real play; spacing stays proportional so
+             // speed 230 -> 265, a little faster; spacing stays proportional so
              // gates arrive ~15% quicker everywhere
 const GK_REF = { W: 1920, H: 940 };
 function gkFor(W, H){
@@ -1545,8 +1543,8 @@ function sizeGame(cv){
   GM.rx = GM.k.catRx * s;                 // collision is an ellipse; the
   GM.ry = GM.k.catRy * s;                 // sprite draws at ry (forgiving)
 }
-// The roster is CONTENT: the owner's real animal friends (ruling
-// 2026-08-29, FUTURE_IDEAS "Characters"; appearance facts in the Flutie
+// The roster is CONTENT: the owner's real animal friends (FUTURE_IDEAS
+// "Characters"; appearance facts in the Flutie
 // Cats README table). Every drawn detail below is an accuracy constraint
 // from life, not a style choice. All seven are selectable for now --
 // the Crossy-Road unlock progression is future design, and the one
@@ -1554,7 +1552,7 @@ function sizeGame(cv){
 // scale enforces the real height order: Xica smallest -> Rocco -> cats
 // -> Star -> Ella.
 const CHARS = [
-  // Rocco leads, by the owner's ruling. The real dog sang along when
+  // Rocco leads. The real dog sang along when
   // the owner played flute and sat through hours of piano -- the first
   // character everyone gets is the one who always answered the music.
   // NO TAIL (docked in life; never drawn), one big radar ear plus a
@@ -1703,7 +1701,7 @@ function drawCritter(cx, ch, r, dead, fluteUp){
   }
   R(5.6,-4.6,1.2,1.2,C(ch.eye||"#101214"));      // the eye
   if (fluteUp){                                  // sounding = flute raised
-    R(9,-3.6,8,1.1,C("#c6ccd4"));                // (his tap-mode spec: press
+    R(9,-3.6,8,1.1,C("#c6ccd4"));                // (tap-mode: press
     R(11,-3.9,1,0.6,C("#e8c860"));               // and the character plays,
     R(13.5,-3.9,1,0.6,C("#e8c860"));             // release and it lowers)
     R(16.6,-3.8,1.4,1.5,C("#c6ccd4"));
@@ -1811,17 +1809,16 @@ $("gmode-cross").onclick = () => setMode("cross");
 $("gmode-laser").onclick = () => setMode("laser");
 $("gmode-duet").onclick = () => setMode("duet");
 styleModeBtns();
-// CROSSING -- Frogger on a scale ladder. The third input layer (owner,
-// 2026-09-02): beyond on/off, PITCH IS POSITION. The note you sound is
+// CROSSING -- Frogger on a scale ladder. The third input layer:
+// beyond on/off, PITCH IS POSITION. The note you sound is
 // the lane you stand in; silence stands still; climbing the scale IS
-// crossing the road. The lane list is the owner's pedagogy dial. His
-// ruling from real play (2026-09-02, after testing on his own flute):
-// low C is too low -- 90% of players can't sound it -- and "low D to
-// high D is the normal and most fun set of notes to play on the flute";
-// everything outside that octave is harder, especially for beginners.
-// So the ladder lives D4 to D5 -- and in D NATURAL MINOR, his refinement
-// in the same session: "easier on the right hand and left hand, using Bb
-// instead of the F#". Keyboard oracle: s d f g h u k l (u = Bb).
+// crossing the road. The lane list is the pedagogy dial.
+// From real play: low C is too low -- 90% of players can't sound it --
+// and low D to high D is the normal and most fun set of notes to play
+// on the flute; everything outside that octave is harder, especially
+// for beginners. So the ladder lives D4 to D5 -- and in D NATURAL MINOR:
+// easier on the right hand and left hand, using Bb
+// instead of the F#. Keyboard oracle: s d f g h u k l (u = Bb).
 // Octave-transposed notes match too (smallest shift wins, ties go high),
 // so a flute can play whichever register speaks easily while the
 // keyboard stays at base.
@@ -1960,25 +1957,25 @@ function crossTick(now, cx, W, H, dt, fpx){
   drawHUD(cx, W, H, fpx, CROSS.notes, dt);
 }
 
-// In-game tuner HUD -- his playtest ask (2026-09-07): "sometimes I
-// wasn't getting a response but then I realized I was probably out of
-// tune and not holding an accepted value long enough." So show the raw
+// In-game tuner HUD: a player sometimes
+// wasn't getting a response but then realized they were probably out of
+// tune and not holding an accepted value long enough. So show the raw
 // detector LIVE in every mode: what the mic hears right now, how many
 // cents off it is (green in tune, amber leaning, red wild), and -- in
 // the pitch-mapped modes -- which ladder slot it resolves to, or that
 // it doesn't. A silent game is never a mystery again. Mic only, on
 // purpose: this is the tuner speaking, not the keyboard oracle.
-// His refinement after playing with the text version: numbers update
-// "faster than a human can read" -- so the HUD is a GAUGE now, car-
+// A refinement after the text version: numbers update
+// faster than a human can read -- so the HUD is a GAUGE now, car-
 // dashboard style. A semicircular dial, zones painted on the arc (red
 // amber GREEN amber red), and a DAMPED needle: center is in tune, right
 // is sharp, left is flat, flat/sharp glyphs at the ends. The needle
 // eases toward the reading instead of teleporting, so the eye reads a
 // lean, not a flicker. The note name (which changes slowly by nature)
 // is the only text; off-ladder notes get a red x prefix.
-// Where it sits (log 20260911-06): "the tuner is on the bottom right of
-// the screen, but the cat is flying on the left side ... you put the cat
-// in your own blind spot" -- so flight and training draw it bottom LEFT,
+// Where it sits: the tuner sits bottom right of the screen while the cat
+// flies on the left side, which puts the cat in the player's blind spot
+// -- so flight and training draw it bottom LEFT,
 // on the cat's side. Crossing and laser keep it bottom right: their
 // players stand mid-screen (crossing at W/2, a solo laser at W/2, a party
 // spread across), and crossing's lane note labels run down the left
@@ -2033,8 +2030,8 @@ function drawHUD(cx, W, H, fpx, ladder, dt, side){
     cx.font = "800 "+Math.round(r*0.42)+"px system-ui";
     cx.fillText((off ? "✕ " : "") + nm, hx, hy - r*1.22);
   }
-  // The tuning-tutorial slot: renders only once the owner writes the
-  // TUNE_HINT strings (see the const). Sustained off-pitch -> his words.
+  // The tuning-tutorial slot: renders only once the
+  // TUNE_HINT strings exist (see the const). Sustained off-pitch -> the hint.
   if (TUNE_HINT.enabled && dt != null){
     const offP = live && Math.abs(f.cents || 0) > TUNE_HINT.cents;
     HUDS.offT = offP ? (HUDS.offT || 0) + dt : 0;
@@ -2051,15 +2048,15 @@ function drawHUD(cx, W, H, fpx, ladder, dt, side){
   drawTuneStreak(cx, L);
   cx.restore();
 }
-// The progressive out-of-tune cue (log 20260911-06): "think of it as like
-// a beat on a drum ... the response gets bigger every subsequent time that
-// happens quickly enough, so that way you can see it out of the corner of
-// your eye ... just a pulsating text thing might work as well." Each
+// The progressive out-of-tune cue is like a beat on a drum: the
+// response gets bigger every subsequent time that happens quickly
+// enough, so you can see it out of the corner of your eye -- just a
+// pulsating text thing. Each
 // out-of-tune attack in the same direction is one strike: the word pulses
 // once and a ring rings out, both bigger with every strike, beside the
 // gauge on the side facing the play. Measurement words only -- SHARP or
-// FLAT, and the count. Advice is TUNE_HINT's wording, his pedagogy: it
-// shows here only once he writes it. The rule itself is tuneStreakStep.
+// FLAT, and the count. Advice is TUNE_HINT's wording, pedagogy: it
+// shows here only once it is written. The rule itself is tuneStreakStep.
 function drawTuneStreak(cx, L){
   const now = performance.now(), st = HUDS.streak;
   const n = MIC_MUTED ? 0 : tuneStreakLive(st, now);
@@ -2088,7 +2085,7 @@ function drawTuneStreak(cx, L){
   cx.fillStyle = col;
   cx.fillText(word, x, y);
   const hint = st.dir > 0 ? TUNE_HINT.sharp : TUNE_HINT.flat;
-  if (hint){                               // empty until he writes it
+  if (hint){                               // empty until it is written
     cx.font = "700 " + Math.round(r*0.3) + "px system-ui";
     cx.fillStyle = "#e8c860";
     cx.fillText(hint, x, y - s*0.9 - r*0.2);
@@ -2096,16 +2093,16 @@ function drawTuneStreak(cx, L){
   cx.textBaseline = "alphabetic";
 }
 
-// LASER BREAKOUT -- his design, log 20260907-01: "each brick has a known
-// frequency... use your flute as a guided gun to destroy certain bricks
-// of a certain color or frequency -- direct the so-called laser beam
-// from your flute." Direct note, direct target: hold a brick's note and
+// LASER BREAKOUT: each brick has a known
+// frequency -- use the flute as a guided gun to destroy certain bricks
+// of a certain color or frequency, directing the laser beam
+// from the flute. Direct note, direct target: hold a brick's note and
 // the beam cuts it. The wall descends, Space-Invaders style; clear it
 // for the next wave. Bricks live on the same D-minor D4-D5 ladder as
 // Crossing (one range ruling governs all pitch mechanics), one hue per
 // scale degree -- color-pitch pairing is free ear training. Damage
 // persists when the breath stops: a beginner can fell one brick over
-// three breaths. Every number is an owner dial.
+// three breaths. Every number is a tuning dial.
 const LASER = {
   cols: 8, rows0: 3, rowMax: 6,
   burnS: 0.35,        // seconds of held tone to cut one brick
@@ -2135,7 +2132,7 @@ function laserWave(){
                        x: c*cellW + cellW*0.06, w: cellW*0.88,
                        y0: H*0.13 + r*bh*1.3, h: bh });
                        // 0.13: clear of the score bar on landscape phones
-                       // (his S23 screenshot had the msg across row one)
+                       // (an S23 screenshot had the msg across row one)
   }
 }
 function laserTarget(idx){
@@ -2147,19 +2144,19 @@ function laserTarget(idx){
   }
   return best;                    // lowest matching brick, then leftmost
 }
-// DUET -- the interview's centerpiece (Voice 260907_123916) made real:
+// DUET -- the interview's centerpiece made real:
 // disjoint note sets are multiplayer on ONE microphone. Player 1 owns
 // the lower tetrachord, player 2 the upper; set membership IS the
 // channel, so each player can only cut their own bricks by construction
 // (ladder slots 0-3 vs 4-7). Matching is EXACT octave here, no folding
 // -- folded, both D's would be ambiguous between players. The sets are
-// owner dials. Honest limit, recorded: the detector is monophonic, so
+// tuning dials. Honest limit, recorded: the detector is monophonic, so
 // two flutes sounding at once trade dominance -- duet v1 plays best as
 // traded phrases; the keyboard oracle is per-key and truly simultaneous.
 // A polyphonic front-end is the roadmap's answer, not this mode's job.
-// His generalization, stated while duet shipped: pick the player count
-// at game start, and "/12 tells us how many sets of notes can be played
-// that don't overlap." So: TWO players keep the musical D-minor
+// The generalization: pick the player count
+// at game start, and /12 tells how many sets of notes can be played
+// that don't overlap. So: TWO players keep the musical D-minor
 // tetrachord split; THREE TO SIX slice the chromatic octave D4..C#5
 // into contiguous disjoint chunks (12/n each, remainders to the first
 // teams). Every team owns a lane of the chromatic; nobody's notes
@@ -2326,8 +2323,7 @@ function laserTick(now, cx, W, H, dt, fpx){
 // TRAINING MODE -- teaches the flute-as-controller verbs before anyone
 // dies for real. Rocco teaches: the dog who sang along when the owner
 // played is the one who shows new players how. The STRUCTURE here is the
-// tool's; every VALUE is the owner's pedagogy dial (his standing rule:
-// build the engine, he supplies the rule values).
+// tool's; every VALUE is a pedagogy dial.
 const TRAIN = [
   {kind:"free",  label:"LESSON 1 — SOUND IS LIFT", secs:12,
    text:"play any note to rise · go quiet to sink"},
@@ -2338,15 +2334,15 @@ const TRAIN = [
    text:"thread the wide gates — nothing hurts in training"},
 ];
 // The main game EASES IN: the first `gates` gates open wider and arrive
-// slower, reaching the reference tune as the score climbs. His first
+// slower, reaching the reference tune as the score climbs. Early
 // flute sessions stalled under 3 -- the opener was reference-hard.
 const RAMP = { gap0:.5, speed0:.68, gates:8 };
-// His rule, 2026-09-07: flight gets 5% faster every 5 seconds of air
+// Flight gets 5% faster every 5 seconds of air
 // time, compounding -- the arcade death spiral; every run ends. Dials.
 const FLY_ACCEL = { everyS: 5, factor: 1.05, max: 6 };
 
 /* ---- flight rigs: HOW each animal flies is character canon ----------
-   Owner's design 2026-09-08: Mario had the tail, Sonic had Tails --
+   Mario had the tail, Sonic had Tails --
    here every animal propels itself its own way. Rocco has no tail
    (never drawn, never will be): he flies on his VOICE, the singer to
    the end. Ella the free spirit rides a flying e-board, remote clamped
@@ -2355,8 +2351,8 @@ const FLY_ACCEL = { everyS: 5, factor: 1.05, max: 6 };
    frame drawCritter uses, called just before it (rigs sit behind). */
 const PROPS = {
   rocco:{kind:"song",   trail:"note",     pc:"#e8c860"},
-  // Star surfs an electric keyboard, silver-surfer style (owner's ruling,
-  // log 20260920-03): she is always on his piano barking out the window,
+  // Star surfs an electric keyboard, silver-surfer style: she is always
+  // on his piano barking out the window,
   // so the keyboard IS her board and "her barking and singing is her
   // power method" -- blue song-notes for a trail, bark strokes on thrust.
   star: {kind:"keys", trail:"note", pc:"#6fa8dc"},
@@ -2367,7 +2363,7 @@ const PROPS = {
   smokey:{kind:"plume", trail:"smoke",    pc:"#8a9096"},
 };
 function drawProp(cx, ch, r, now, thrust, glide){
-  // glide = the deployed pose (Mario 3 flutter, his 2026-09-09 ask):
+  // glide = the deployed pose (Mario 3 flutter):
   // every rig visibly SPREADS so kids can read "I'm gliding" at a glance.
   const p = PROPS[ch.id]; if (!p) return;
   const u = r/8, t = now/1000;
@@ -2543,23 +2539,23 @@ function drawKitten(cx, r, t, st){
    game runs. Everything a rule needs lives inside the markers; nothing in
    here touches the page (no DOM, no GM, no clock of its own, no dice). */
 
-// Mario 3 flight, flute idiom -- the history. The owner's design of
-// 2026-09-08 made a TRILL (fast alternation a half or whole step apart)
+// Mario 3 flight, flute idiom -- the history. Originally a TRILL
+// (fast alternation a half or whole step apart) was
 // the repeated A-press: it climbed 1.6x harder than a held note while a
 // lift meter lasted, then fluttered down. tapHoldS is the minimum lift a
-// single tap buys (his LG-remote finding, 2026-09-09: TV remote presses
+// single tap buys (TV remote presses
 // don't hold, so a click must count -- and a kid's short first note
-// deserves the same guaranteed pulse). windowMs was widened to 550 the
-// same day so a musical trill rate sustains a glide. Dials, not code.
+// deserves the same guaranteed pulse). windowMs was widened to 550
+// so a musical trill rate sustains a glide. Dials, not code.
 //
-// Log 20260911-05, after test playing menu 31, REPLACED trill-climbs-
-// harder: "I need the trill to make the character fly." A held note --
+// This REPLACED trill-climbs-
+// harder: the trill makes the character fly. A held note --
 // flute sustain, held key, held finger or mouse button -- still lifts
-// exactly as before ("if you just play a solid tone, that counts as just
-// pressing the button"). A TRILL no longer climbs: it GLIDES, and its RATE
+// exactly as before (a solid tone counts as just
+// pressing the button). A TRILL no longer climbs: it GLIDES, and its RATE
 // is the control, in three tiers -- an ordinary trill is a controlled slow
 // descent, a faster trill falls slower still (near level), and an
-// "extremely rapid trill being an emergency lift at 2x the speed".
+// extremely rapid trill is an emergency lift at 2x the speed.
 //
 // The lift meter is now that emergency lift's TANK: the 2x lift drains it
 // (meterS seconds from full) and it refills (refillS from empty) only
@@ -2575,34 +2571,33 @@ const FLAP = { windowMs:550,    // a strike this soon after the last continues a
                refillS:7,       // seconds to refill an empty tank, no trill running
                tapHoldS:0.3 };  // the minimum lift one tap or short note buys
 const TRILL = {
-  rateIntervals: 3,  // log 20260911-05: the rate is read over the last 3
+  rateIntervals: 3,  // the rate is read over the last 3
                      //   intervals (4 strikes) -- never one fast pair
-  minGapMs: 40,      // log 20260911-05 guard: strikes closer than this are ONE
+  minGapMs: 40,      // guard: strikes closer than this are ONE
                      //   strike (a chord, a two-finger slap, key rollover);
                      //   no hand trills that fast, and no flute note commits
-                     //   that fast (the 43 ms detector floor, work log 5c)
-  hoverHz: 6,        // log 20260911-05: at or above this many strikes a second,
+                     //   that fast (the 43 ms detector floor)
+  hoverHz: 6,        // at or above this many strikes a second,
                      //   the faster tier -- falls slower still, near level
-  liftHz: 9,         // log 20260911-05: "very, very, very fast" -- at or above
+  liftHz: 9,         // a very fast trill -- at or above
                      //   this, the emergency lift
-  glideFall: 0.25,   // log 20260911-05 ordinary trill: the fall is held to 25%
-                     //   of top speed (the 2026-09-09 glide he already played)
-  hoverFall: 0.06,   // log 20260911-05 faster trill: 6% of top speed, near level
-  liftMul: 2,        // log 20260911-05 "2x the speed": lift acceleration AND
+  glideFall: 0.25,   // ordinary trill: the fall is held to 25%
+                     //   of top speed
+  hoverFall: 0.06,   // faster trill: 6% of top speed, near level
+  liftMul: 2,        // 2x the speed: lift acceleration AND
                      //   the upward speed cap, both doubled while it lasts
 };
 
-// Tone-gated lift (owner's ruling, log 20260914-01, built on his go
-// 2026-09-26): the kids were flying on "short tiny puffs" of air, so the
-// game stopped teaching a focused air stream. "So long as you get a
-// solid tone that's not mostly air... you can continue playing" -- the
+// Tone-gated lift: the kids were flying on short tiny puffs of air, so the
+// game stopped teaching a focused air stream. So long as you get a
+// solid tone that's not mostly air you can continue playing -- the
 // note still REGISTERS exactly as before (events untouched, the run
 // starts, the death restarts), but the LIFT it buys scales with tone:
 // a full tone is full throttle, a mostly-air tone is a sputter. Flute
 // only -- keys and touch have no breath to judge, and any non-flute
 // hold keeps full force, so input parity stands. The tone number is the
 // detector's experimental harmonic-vs-breath ratio; these dials are
-// deliberately forgiving until his calibration playthrough tunes them.
+// deliberately forgiving until a calibration playthrough tunes them.
 const TONE_GATE = {
   floor: 0.20,   // at or below this tone: the sputter
   full:  0.55,   // at or above: full throttle
@@ -2617,7 +2612,7 @@ function toneLift(tone){
 }
 // Does strike b continue a trill from strike a? Pitch only; time is
 // flightTier's job. Strikes are {t, midi, src}. The flute must CHANGE
-// pitch by a half or whole step (his trill spec, 2026-09-08) -- the same
+// pitch by a half or whole step -- the same
 // note tongued again is not a trill; a keyboard may mash one key or roll
 // two; a pitchless strike (touch, mouse, a remote click) always continues.
 function trillPair(a, b){
@@ -2711,7 +2706,7 @@ function flightOnset(G, ev, now){
 // input only; the note flies on while any other key, finger or the flute
 // is still down. So a key roll that ends on a held key lifts exactly like
 // a flute trill that ends on a sustain -- everything the flute can do, a
-// keyboard and touch must do too (owner's requirement, 2026-08-28). A
+// keyboard and touch must do too. A
 // keyboard release naming no note lets go of every key; no event, all.
 function flightRelease(G, ev){
   if (!G.holds) G.holds = new Set();
@@ -2777,27 +2772,27 @@ function flightFrame(G, k, now, dt){
   return s;
 }
 
-// The out-of-tune streak (log 20260911-06): consecutive out-of-tune
+// The out-of-tune streak: consecutive out-of-tune
 // ATTACKS in one direction, one drum beat each.
 const TUNE_STREAK = {
-  cents: 15,       // log 20260911-06: an attack further off than this counts,
+  cents: 15,       // an attack further off than this counts,
                    //   committed or failed. Started from TUNE_HINT.cents (25).
                    //   At 15, a note that commits 16-25 cents off (inside
                    //   CFG.stable_cents_T, so it still flies) counts too;
                    //   attacks past stable_cents_T fail, and count as failed
-  windowMs: 3000,  // log 20260911-06 "quickly enough": the next out-of-tune
+  windowMs: 3000,  // "quickly enough": the next out-of-tune
                    //   attack must land within this, or the streak lapses
-  maxGrow: 5,      // log 20260911-06 "bigger every subsequent time": the cue
+  maxGrow: 5,      // "bigger every subsequent time": the cue
                    //   grows for this many strikes, then holds its size
-  pulseMs: 450,    // log 20260911-06 "a beat on a drum": one strike's pulse
+  pulseMs: 450,    // "a beat on a drum": one strike's pulse
 };
 // A FAILED attack, for the tuner. The engine commits a note only within
 // CFG.stable_cents_T, so an attack that fails BECAUSE it is out of tune
-// never becomes a "stable" -- and those are the attempts the cue is for
-// (log 20260911-06). The detector tallies each attack's voiced frames by
+// never becomes a "stable" -- and those are the attempts the cue is for.
+// The detector tallies each attack's voiced frames by
 // note (attemptBegin, attemptFrame) and, when it gives the attack up, hands
 // the tuner attemptFailed's record. That record is a tuner measurement,
-// never a MusicalEvent (work log 20260828-02 section 3: no "unstable"
+// never a MusicalEvent (no "unstable"
 // event, the event stream stays clean). continued: the attack began while
 // a tone was still sounding from one already given up -- the same attempt
 // sounding on, not a new strike.
@@ -2861,8 +2856,8 @@ function tuneStreakLive(st, now){
 // Where the tuner gauge and its streak cue sit, and where the lift tank
 // sits clear of them. Pure, so /selftest can measure every screen shape
 // from a portrait phone to a 4K television. Boxes are {x0, x1, y0, y1} in
-// CSS px. side "left" is flight and training (log 20260911-06: "on the
-// bottom of the screen on the left side"); "right" is the old spot,
+// CSS px. side "left" is flight and training (bottom left of the
+// screen); "right" is the old spot,
 // which crossing and laser keep.
 function hudLayout(W, H, side){
   const r = Math.max(26, Math.min(W, H) * 0.085);
@@ -2890,7 +2885,7 @@ function boxesOverlap(a, b){
   return a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 }
 
-// RANDY'S OWN RULES (owner, 2026-09-26): every character now owns its
+// RANDY'S OWN RULES: every character now owns its
 // relationship with the flute controller -- Rocco IS the standard rules,
 // everyone else stays on them for now, and Randy flies by Super Mario
 // Bros. 3. A TRILL is the run that fills the P-bar AND the flight trill
@@ -2994,9 +2989,7 @@ function randyFrame(G, k, now, dt){
   return { vy: vy, meter: meter, tier: ft.tier };
 }
 
-// SMOKEY: BEFORE THE HOUSE (owner's go, 2026-09-26; his design in log
-// 20260911-06, canon in the Flutie Cats character notes: saved from a
-// construction site by a friend of the family, around 2021). A
+// SMOKEY: BEFORE THE HOUSE. A
 // story-driven runner, NOT endless: the episode has distance-marked
 // story beats in the intro film's letterbox grammar and an ESCAPE at
 // the end, because it is her true origin. Kitten Smokey runs; an
@@ -3004,7 +2997,7 @@ function randyFrame(G, k, now, dt){
 // line as Randy's puffs -- low D hops, high D sails. Touch charges by
 // holding and leaps on release, its own idiom; keys jump by their
 // pitch. A cat gets NINE lives; a hit is a cartoon tumble, never gore
-// (his ruling: cute, "not a lifelike thing... that would be traumatic").
+// Cute, not a lifelike thing that would be traumatic.
 // An airy flute attack jumps weak -- the tone gate reaches here too.
 const SMOKEY = {
   lives: 9,           // she is a cat
@@ -3036,16 +3029,16 @@ function smokeyJumpV(f01, g, H){
   return Math.sqrt(2 * g * h);
 }
 /* @@flight-rules:end */
-// Telltale save (owner's design, 2026-09-08): the FIRST death in a run
+// Telltale save: the FIRST death in a run
 // offers a rescue -- play the passage in time and fly on; miss it and
 // you crash for real. Flute/keyboard play the notes; touch mashes,
 // exactly like the button-mash QTE it is. One per run.
 const QTE = { seconds:5, notes:3, taps:8, graceS:1.6 };
-// The tuning-tutorial slot (a student's suggestion, log 20260909-07).
+// The tuning-tutorial slot.
 // The game shows a cue when a sustained note sits flat or sharp -- but
-// the WORDING is pedagogy and stays the owner's: he wants the
-// roll-in/roll-out myth busted (it's embouchure, not rolling), so both
-// strings ship EMPTY and nothing renders until he writes them here.
+// the WORDING is pedagogy: the
+// roll-in/roll-out myth should be busted (it's embouchure, not rolling), so both
+// strings ship EMPTY and nothing renders until they are written here.
 // Build tools, not curriculum.
 const TUNE_HINT = { enabled: false, cents: 25, holdS: 1.2,
                     flat: "",    // shown after holdS seconds flat
@@ -3058,7 +3051,7 @@ function keyFor(m){                      // which oracle key sounds this note
 }
 
 /* ------------------------- SMOKEY: BEFORE THE HOUSE -- the episode */
-/* Her true origin as a playable story (owner's go, 2026-09-26). The
+/* Her true origin as a playable story. The
    beats and the ending are canon, told gently -- the site is scary
    the way a cartoon is scary, and the last card is the rescue. */
 const SMOKEY_BEATS = [
@@ -3073,14 +3066,13 @@ const SMOKEY_END = [
   "And she was carried to exactly the home that needed her.",
   "SMOKEY — before the house, before the name.",
 ];
-// Reworked to the AD-GAME shape on the owner's direction, relayed
-// verbatim by the Universe B session 2026-09-26 ~14:25: "like the ad
+// Reworked to the AD-GAME shape: like the ad
 // games you play in YouTube where it's just instantly fun where you get
 // to move around on the screen between one of three tracks and the
 // character is just running around and collecting things... and jumping
-// and switching sides to avoid the things that it shouldn't... we will
-// do flute controls later, but in the meantime we can just do keyboard
-// controls." So: THREE tracks, arrows switch (free keys -- never oracle
+// and switching sides to avoid the things that it shouldn't... flute
+// controls come later, but in the meantime keyboard
+// controls work. So: THREE tracks, arrows switch (free keys -- never oracle
 // notes), space jumps, touch swipes vertically and taps to jump, kibble
 // and fish to collect. The pitch-drawn flute jump already works and
 // stays as the head start on "later"; the story beats now PASS BY at
@@ -3485,7 +3477,7 @@ function gameStop(){
   $("gname").style.display = "none";
   $("game").style.display = "none";
 }
-// His ruling: at character select there is nowhere to "exit" to -- the
+// At character select there is nowhere to "exit" to -- the
 // button goes UP instead, back to the title screen. In a run it stays
 // Exit (to select, via the play-mode wrapper).
 function stopBtn(){
@@ -3539,13 +3531,13 @@ function gameListening(){
 }
 EV_TAPS.push(ev => {
   if (!gameListening() || ev.during_tts) return;
-  // every mode keeps the out-of-tune streak (log 20260911-06). A committed
+  // every mode keeps the out-of-tune streak. A committed
   // flute attack moves it here; one the detector gave up arrives by the
   // tuner's own lane below. The rule is tuneStreakStep's, in the block.
   HUDS.streak = tuneStreakStep(HUDS.streak, ev, performance.now());
   if (ev.type==="stable" || ev.type==="note_change"){
     if (GM.dead){
-      // 300ms, not 800: his class debrief (log 20260909-07) -- Flappy
+      // 300ms, not 800 -- Flappy
       // rage is real, kids churn attempts; the gate only exists so the
       // killing note's own tail can't restart the run it just ended.
       if (!GM.naming &&
@@ -3600,7 +3592,7 @@ EV_TAPS.push(ev => {
       $("g-msg").textContent = "";
       return;
     }
-    // Fly and train (log 20260911-05): every onset is a strike. It holds
+    // Fly and train: every onset is a strike. It holds
     // the note, buys the tapHoldS pulse, and is filed for flightTier(),
     // which reads the trill rate each frame -- the /selftest rules.
     GM.started = true;
@@ -3712,11 +3704,11 @@ function gameTick(now){
   const inGrace = GM.grace && now < GM.grace;
   if (GM.started && !GM.dead && !GM.qte){
     if (!training) GM.airT = (GM.airT || 0) + dt;   // the spiral's clock
-    // Flight rules (log 20260911-05) -- the same pure functions /selftest
+    // Flight rules -- the same pure functions /selftest
     // runs: a held note lifts, a tap buys its pulse, a trill glides, a
     // faster trill hovers near level, and an extremely rapid one lifts at
     // 2x off the tank. flightFrame writes vy, meter, tier, boosting, gliding.
-    // Tone-gated lift (log 20260914-01): while the FLUTE alone is holding,
+    // Tone-gated lift: while the FLUTE alone is holding,
     // the live frame's tone scales the lift -- solid tone is full throttle,
     // mostly air sputters. Any key or finger down keeps full force.
     {
@@ -3728,7 +3720,7 @@ function gameTick(now){
       const cur = GM.toneF == null ? 1 : GM.toneF;
       GM.toneF = cur + (target - cur) * Math.min(1, dt*8);
     }
-    // Randy alone flies by his own SMB3 rules (owner, 2026-09-26).
+    // Randy alone flies by his own SMB3 rules.
     if ((GM.char || {}).id === "randy") randyFrame(GM, k, now, dt);
     else
     flightFrame(GM, k, now, dt);
@@ -3861,7 +3853,7 @@ function gameTick(now){
   }
   cx.restore();
   // ---- the lift tank: Mario 3's P-meter, drawn vertical ----
-  // Since log 20260911-05 it holds only the EMERGENCY lift (a trill "very,
+  // It holds only the EMERGENCY lift (a trill "very,
   // very, very fast"): it drains only while that 2x lift flies and refills
   // only while no trill runs, so it is labeled for what it holds. Under
   // it, bright, the tier the trill is flying right now. meterLayout keeps
@@ -3897,7 +3889,7 @@ function gameTick(now){
       const x = W/2 + (i - (q.seq.length - 1)/2)*fpx*4.4;
       cx.fillStyle = i < q.got ? "#7ec97e" : "#e8e6e3";
       cx.font = "800 " + Math.round(fpx*1.5) + "px system-ui";
-      // octave-qualified, his class convention (log 20260909-07): the
+      // octave-qualified: the
       // kids learn "Bb4" and "D5", not just which letter
       cx.fillText(noteName(m).replace("A#","Bb"), x, H*0.47);
       cx.fillStyle = "#8a9096";
@@ -3952,7 +3944,7 @@ function gameTick(now){
     cx.fillText("play a note, hold a key, or touch and hold to fly", W/2, H*0.4);
   }
   drawHUD(cx, W, H, fpx, null, dt, "left"); // any note flies (no ladder);
-                                            // bottom LEFT, log 20260911-06
+                                            // bottom LEFT
   requestAnimationFrame(gameTick);
 }
 function postScore(name){                  // the desk keeps the leaderboard
@@ -4036,7 +4028,7 @@ $("gname-in").addEventListener("keydown", e => {
 $("btn-game").onclick = bootStart;      // the game opens like a game now
 $("btn-train").onclick = beginTrain;
 $("btn-smokey").onclick = beginSmokey;   // her true story, playable
-// Smokey's ad-game keys (his direction, 2026-09-26): arrows switch
+// Smokey's ad-game keys: arrows switch
 // tracks, space jumps. These are FREE keys -- never oracle notes, so
 // they cannot collide with the KEYMAP letters; the pitch-drawn note
 // jump stays as the flute's head start on "flute controls later".
@@ -4091,7 +4083,7 @@ $("btn-mute").onclick = () => {
   if (GM) $("g-msg").textContent = MIC_MUTED
     ? "mic muted — taps and keys only" : "mic live";
 };
-$("btn-fs").onclick = () => {                   // his ask: one-tap fullscreen
+$("btn-fs").onclick = () => {                   // one-tap fullscreen
   if (document.fullscreenElement) document.exitFullscreen();
   else document.documentElement.requestFullscreen().catch(()=>{});
 };
@@ -4168,7 +4160,7 @@ requestAnimationFrame(paint);
    to the dev page. Saved to a phone home screen, it IS the game. */
 if (document.body.dataset.play === "1"){
   document.title = "Flutie Cats";
-  // hide EVERYTHING that isn't the game -- his S23 screenshot caught the
+  // hide EVERYTHING that isn't the game -- an S23 screenshot caught the
   // second .banner slipping through a selector list, so no more lists:
   // any body child that isn't the game, the landing, or a script goes
   for (const el of [...document.body.children]){
@@ -4190,7 +4182,7 @@ if (document.body.dataset.play === "1"){
     '<div class="sub" style="font-size:max(14px,2vmin);margin-top:3vh">'+
       'allow the microphone when asked — sound is the controller</div>';
   document.body.appendChild(land);
-  // capability check, his spec: if no microphone exists, don't offer one
+  // capability check: if no microphone exists, don't offer one
   // -- touch is the instrument and the page says so up front
   let MIC_ABSENT = false;
   if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices){

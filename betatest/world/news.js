@@ -2,18 +2,17 @@
 // newscaster reads one line from the studio's own wire over whatever is on
 // screen, and the game keeps going underneath.
 //
-// Owner, log 20261007-01: "every five minutes there's a little breaking news
-// alert and there's a pop-up overlay on the screen and you have a newscaster
-// person announce something from the website ... literally reading one of the
-// ticker lines as a teaser and then it goes away ... HUD style, a square
-// picture in picture, tight portrait zoom in of the newscaster ... you can
-// still see whatever the main picture is ... you really can't pause Universe
-// B, so time will just keep going ... it's presumed that whenever this
-// breaking news thing happens it happens for everybody; NPCs all just received
-// an all-hands message, so that normally allows the plot line to advance."
+// The design: every five minutes a little breaking-news alert, a pop-up overlay
+// on the screen, a newscaster announcing something from the website — literally
+// reading one of the ticker lines as a teaser, and then it goes away. HUD style,
+// a square picture in picture, a tight portrait zoom in of the newscaster; you
+// can still see whatever the main picture is. You really can't pause Universe B,
+// so time just keeps going. It is presumed that whenever this breaking-news
+// thing happens it happens for everybody; NPCs all just received an all-hands
+// message, so that normally allows the plot line to advance.
 //
-// This is the first mechanism of the Control Room he described in the same
-// log (a layer that can take over the feed of any Cadenza Arthouse screen), so
+// This is the first mechanism of the Control Room (a layer that can take over
+// the feed of any Cadenza Arthouse screen), so
 // it is written to be lifted out: it needs a root element, two URLs, a clock
 // and two callbacks, and nothing else about the game. The engine owns what
 // "free" means and what a broadcast does to the save; this file owns the

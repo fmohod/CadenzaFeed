@@ -1,8 +1,7 @@
 // ShipMode — the owner's ship over a world map of the real Earth.
 //
-// Owner ruling, log 20260914-01: "there's only going to be one ship that can
-// do time travel, and I already have that ship"; "the world map literally
-// needs to be a map of the whole world"; a full circuit of the equator takes
+// There is only one ship, and it can do time travel; the world map is
+// literally a map of the whole world; a full circuit of the equator takes
 // about a minute; it lands straight down like an elevator, only where a ship
 // "three tour buses side by side" could really stand — so the landing list is
 // exactly the real places bound in the player's time, never a street.
@@ -13,14 +12,14 @@
 // from the same bindings the bus stop used, so binding a place puts it under
 // the ship too.
 //
-// The time controller (built 2026-11-08 on his word): the ship is the one
+// The time controller: the ship is the one
 // time machine, so its menu sets the player's time from the cockpit. The times
 // on offer are exactly the distinct eras the bindings know (plus Now), never a
 // free dial: a time nobody has reconstructed has nowhere to land. Setting the
 // clocks changes `state.era` the same way the gate does and records the same
 // `EraChanged` event, with `at: "ship"`; the landing markers follow at once,
 // because nearby() reads the player's time every frame. The Station is a
-// present-day place (owner, 2026-09-03), so returning to it from another time
+// present-day place, so returning to it from another time
 // brings the clocks back to Now first.
 const SHIP_DEG_PER_SEC = 6;          // 360° in 60 s at any latitude: to scale, still fun
 const SHIP_LAND_KM = 60;             // how close you must be to see a place below
@@ -32,7 +31,7 @@ class ShipMode {
         this.pos = { ...SHIP_HOME };
         this.at = null;               // the space the ship is parked in; null = docked at the Station
         this.heading = 0;             // radians, for the picture only
-        this.spin = 0;                // the ring turns on itself (owner: "it can rotate around itself")
+        this.spin = 0;                // the ring turns on itself
         this.map = null;              // { img, k, w, h } once earth.png is in
         this.meta = null;
         this.active = false;
@@ -232,8 +231,8 @@ class ShipMode {
 
     // Is the ship parked in this space? At the Station it is docked whenever it
     // is not flying; on Earth it is exactly where it last touched down, so a bus
-    // ride to another park leaves it behind (owner, log 20260914-01: one ship,
-    // and it lands only where it could really stand).
+    // ride to another park leaves it behind: one ship, and it lands only where
+    // it could really stand.
     landedIn(spaceId) {
         if (this.active || !spaceId) return false;
         const hub = this.engine.content.manifest.hub;
@@ -306,8 +305,8 @@ class ShipMode {
         ctx.font = '11px monospace'; ctx.fillText('10°', 16, H - 26);
     }
 
-    // The ship parked at a ramp, seen from the street (owner, log 20260914-01:
-    // "a big motherfucking spaceship", circular, three tour buses side by side).
+    // The ship parked at a ramp, seen from the street: a big spaceship,
+    // circular, three tour buses side by side.
     // (sx, sy) is the ramp tile's top-left on screen, ts the tile size. The ring
     // hovers over the road north of the sign, its shadow on the ground, and the
     // ramp comes down to the sign tile, which is where you board.

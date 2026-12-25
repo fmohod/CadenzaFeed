@@ -53,7 +53,7 @@ get actions() {
                 window.location.href = PlatformConfig.archiveRoot || '/';
             },
             'open-press': (dataset, os) => {
-                // Press Archive relocated from /all.html to /news/ (2026-07).
+                // Press Archive relocated from /all.html to /news/.
                 window.location.href = `${PlatformConfig.archiveRoot}/news/`;
             }
         };

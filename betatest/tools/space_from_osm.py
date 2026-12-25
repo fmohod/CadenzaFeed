@@ -8,7 +8,7 @@ Writes content/spaces/<slug>.json    (the Space the world engine loads)
 
 OFFLINE and deterministic: no network, same input -> same map. Coordinates anchor
 the place to reality; the map is a rasterisation at TILE_M metres per tile and is
-free to be wrong in the ways a game needs (Machine Head, 2026-09-03). The Space
+free to be wrong in the ways a game needs. The Space
 never knows the registry exists: the binding place<->space lives in world.json.
 
 Tile vocabulary (world/space.js): G grass, g garden bed (blocked), ~ water

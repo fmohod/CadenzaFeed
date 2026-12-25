@@ -11,9 +11,8 @@
 //
 // A Place (registry entity: slug, entity_id, coordinates, parent, kind) is bound
 // to a Space by the manifest; a Space never knows the registry exists.
-// Coordinates anchor a place to reality; they never define playable geometry
-// (Machine Head, 2026-09-03). One source of places, the registry — the owner's
-// ruling the same day: real places only, authored once.
+// Coordinates anchor a place to reality; they never define playable geometry.
+// One source of places, the registry: real places only, authored once.
 class ContentLoader {
     static async load(manifestPath = 'content/world.json') {
         const content = {

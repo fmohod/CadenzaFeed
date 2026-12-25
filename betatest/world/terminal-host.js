@@ -1,4 +1,4 @@
-// TerminalHost — the seam between the world and CAIN (Machine Head, 2026-09-03).
+// TerminalHost — the seam between the world and CAIN.
 //
 //   World ──open({sourceId})──► TerminalHost ──mount/activate──► CAIN (TerminalOS)
 //   World ◄──bus: terminal.opened / terminal.closed──┘

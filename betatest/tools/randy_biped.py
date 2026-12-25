@@ -2,9 +2,8 @@
 
     py -3.11 betatest/tools/randy_biped.py   -> content/sprites/randy-biped.png (+ .json)
 
-Owner, log 20261006-01: "a randy npc in the game that walks upright on two legs
-and has a suit ... you're gonna have to design this sprite from a couple of
-different angles ... so he can walk around the map." Canon (CHARACTERS.md): pale
+An upright Randy NPC that walks on two legs and wears a suit, drawn from a couple
+of different angles so he can walk around the map. Canon (CHARACTERS.md): pale
 ginger tabby, white chin, the navy suit with the flute -- the suit is Universe B
 attire only. Every animal wears trousers.
 

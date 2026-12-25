@@ -6,7 +6,7 @@
   "play_as": "smokey",
   "era": "2020-02-01",
   "era_label": "February 2020",
-  "_note": "Quest one (owner ruling 2026-09-26): Smokey's household origin, on Dan Harmon's story circle, one step per beat. A memory flashback in Texas: fictional interiors, no street names, no addresses, no human named -- Smokey's word for people is 'the people', Rocco's is 'my people'. Canon from CHARACTERS.md and his logs: the travel trailer, February 2020 to about summer 2021, Smokey and Rocco and then the litter ('seven cats and a dog in a little travel trailer, it was chaotic'); the kittens went to friends and one stayed, Ghost. Ghost's and Rocco's deaths are 2024 and belong to a later quest, told gently. Party timelines: only the solo timeline is written; sizes 2-4 play it too until their timelines exist.",
+  "_note": "Quest one: Smokey's household origin, on Dan Harmon's story circle, one step per beat. A memory flashback in Texas: fictional interiors, no street names, no addresses, no human named -- Smokey's word for people is 'the people', Rocco's is 'my people'. Party timelines: only the solo timeline is written; sizes 2-4 play it too until their timelines exist.",
   "party": { "1": "written", "2": "not yet", "3": "not yet", "4": "not yet" },
   "start": { "space": "space:memory-trailer", "spawn": "spawn:default" },
   "placements": [

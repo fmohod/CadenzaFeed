@@ -1,7 +1,7 @@
 // Daylight — the real sun over a real place, with no service at all.
 //
-// Owner, 2026-09-03: "give the game a real clock to match the real world clock
-// so that the scene and ambiance change to match actual daylight, dusk, night."
+// The game keeps a real clock matched to the real-world clock, so the scene
+// and ambiance change to match actual daylight, dusk, night.
 //
 // The sun's altitude for a latitude, longitude and instant is arithmetic (the
 // standard low-precision solar position, good to a fraction of a degree), so

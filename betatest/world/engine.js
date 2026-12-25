@@ -20,13 +20,13 @@ class WorldEngine {
         this.space = null;
         this.player = { space: null, x: 0, y: 0, facing: 'down', px: 0, py: 0, moving: false };
         this.state = { era: 'present', avatar: 'rocco' };   // the time the player is in, and who they walk as; part of the save.
-        this.ship = new ShipMode(this);                      // the one ship (owner, log 20260914-01); active = flying the world map
-        this.roamers = [];                                   // wandering NPCs (owner, log 20260925-07: Randy Boy); filled in start()
-        this.party = new Party(this);                        // four Watchers on one Wi-Fi (owner, log 20260923-03); dormant on the public site
-        this.quest = new QuestRunner(this);                  // storylines as data, tracked in the save (owner, 2026-09-26)
-        // Rocco first, by the owner's ruling (Flutie Cats README): the first character everyone gets.
+        this.ship = new ShipMode(this);                      // the one ship; active = flying the world map
+        this.roamers = [];                                   // wandering NPCs (e.g. Randy Boy); filled in start()
+        this.party = new Party(this);                        // four Watchers on one Wi-Fi; dormant on the public site
+        this.quest = new QuestRunner(this);                  // storylines as data, tracked in the save
+        // Rocco first (Flutie Cats README): the first character everyone gets.
         this.flags = { visited: new Set(), talked: new Set(), terminalOpened: false, news: { seen: new Set(), count: 0 }, shipTime: 0 };
-        // The news desk (owner, log 20261007-01): the Control Room's first layer. It
+        // The news desk: the Control Room's first layer. It
         // reads the studio's real wire and press feed over the game; the engine only
         // says when the screen is free and what a bulletin does to the save.
         const newsParam = new URLSearchParams(location.search).get('news');
@@ -39,7 +39,7 @@ class WorldEngine {
             onBroadcast: (item) => this.onNews(item),
         });
         if (newsParam === 'off') this.news.enabled = false;
-        this.boards = new Boards(this);   // the transit hall's screens (owner, logs 20261006-01, 20261007-01)
+        this.boards = new Boards(this);   // the transit hall's screens
         this.tween = null;      // { fromX, fromY, toX, toY, t }
         this.tapQueue = [];     // directions tapped but not yet walked
         this.weather = new WeatherService({ override: new URLSearchParams(location.search).get('weather') });
@@ -91,8 +91,8 @@ class WorldEngine {
         // An unfinished quest picks up at its step, in the room the save left the player.
         if (this.quest.restore(this.flags) && this.space) this.quest.onEnter(this.space.id);
 
-        // First visit in this browser: the beta disclaimer the owner asked for
-        // (log 20260908-06). Saves are browser-local reference points; nothing
+        // First visit in this browser: the beta disclaimer. Saves are
+        // browser-local reference points; nothing
         // about the player is sent anywhere. Shown once per browser, because
         // a save exists from here on.
         if (!saved) {
@@ -131,8 +131,8 @@ class WorldEngine {
         document.addEventListener('visibilitychange', () => { if (!document.hidden) this._scheduleFrame(); });
     }
 
-    // From the title: start over. `plus` keeps the animals unlocked so far (owner,
-    // log 20260926-01: "like a new game plus") and nothing else.
+    // From the title: start over. `plus` keeps the animals unlocked so far —
+    // like a new game plus — and nothing else.
     newGame(plus) {
         const keep = plus ? [...this.flags.unlocked].filter(id => id !== 'rocco') : [];
         if (this.quest.active) this.quest.active = null;
@@ -189,8 +189,8 @@ class WorldEngine {
         if (this.quest) this.quest.refreshNpcs();
         // The player's time is player state and only the gate changes it. A bus
         // moves through space within the current time; a space never rewrites the
-        // era on arrival (owner, 2026-09-03: "buses only move you around the current
-        // time you're in; portals move you through time only").
+        // era on arrival: buses only move you around the current time you're
+        // in; portals move you through time only.
         if ((data.era || 'present') !== (this.state.era || 'present')) console.warn(`[world] ${spaceId} is ${data.era || 'present'} but the player's time is ${this.state.era}`);
         this.hudSpace.textContent = space.name + (this.state.era && this.state.era !== 'present' ? `  ·  ${space.eraLabel || this.state.era}` : '');
         this.bus.emit('LocationChanged', { space: spaceId });
@@ -223,7 +223,7 @@ class WorldEngine {
     // Is this binding standing on the timeline where the player is? The present
     // is its own point; a dated era matches a binding whose valid range covers
     // that date (or whose era is exactly that date). This is what lets two places
-    // that both existed on a date be reached from each other (owner, 2026-09-03).
+    // that both existed on a date be reached from each other.
     bindingActive(b, era) {
         const e = era || 'present';
         if (e === 'present') return (b.era || 'present') === 'present';   // a state, never a date
@@ -239,7 +239,7 @@ class WorldEngine {
     }
 
     // When several bindings of one place cover the requested time, the most
-    // specific applicable binding wins (frozen 2026-09-03): a date over a month,
+    // specific applicable binding wins: a date over a month,
     // a month over a year, a year over an open span.
     bestBinding(placeSlug, era) {
         let best = null;
@@ -264,7 +264,7 @@ class WorldEngine {
         this.hudWeather.textContent = '';
         const c = this.spaceCoords(space, data, true);
         if (!c) {
-            // Nowhere on Earth: the station and its rooms (owner, log 20260912-02).
+            // Nowhere on Earth: the station and its rooms.
             // No sky to fetch, so the HUD carries a UTC clock and nothing else.
             const n = data.neighborhood && this.content.neighborhoods.get(data.neighborhood);
             if (n && n.region === 'memory') {
@@ -353,14 +353,14 @@ class WorldEngine {
     }
 
     update(dt) {
-        // On-screen controls only when they are what you need (owner, 2026-09-03):
+        // On-screen controls only when they are what you need:
         // hidden while a dialogue, a menu or the terminal owns the screen, faded
         // after a few seconds without a touch.
         const body = document.body;
         // Everything hides while the terminal owns the screen. While a dialogue
         // is open only the d-pad hides (A advances, B closes); a menu brings the
-        // d-pad back to move the cursor. Tester report tester-20260920-02
-        // (Universe B): the controls vanishing read as a dead end.
+        // d-pad back to move the cursor. The controls vanishing read as a dead
+        // end.
         body.classList.toggle('controls-hidden', this.paused);
         body.classList.toggle('dlg-open', !this.paused && this.dialogue.open);
         body.classList.toggle('dlg-menu', !this.paused && this.dialogue.open && this.dialogue.mode === 'choose');
@@ -453,9 +453,9 @@ class WorldEngine {
             return;
         }
         if (t.kind === 'npc') {
-            // A visitor from another universe is named with where it is from
-            // (owner, 19:20 log 2026-09-26: the flying-game Rocco and the jacket
-            // Rocco can both be NPCs here, "because we have a multiverse").
+            // A visitor from another universe is named with where it is from:
+            // the flying-game Rocco and the jacket Rocco can both be NPCs here,
+            // because we have a multiverse.
             const from = t.npc.def.universe && t.npc.def.universe !== 'universe-b' ? ` · ${t.npc.def.universe_label || t.npc.def.universe}` : '';
             // The player's time rides along for the `era` predicate: it is player
             // state (the gate, the ship's clocks, a quest set it), not a replayed flag.
@@ -481,7 +481,7 @@ class WorldEngine {
             // The mirror: walk as one of the studio's animals. The roster is the
             // shared painter's CHARS (unlocked ones), never a second list.
             const lib = window.CADENZA_CRITTERS;
-            // Rocco first, everyone else once their arc is finished (owner, 2026-09-26).
+            // Rocco first, everyone else once their arc is finished.
             const opts = lib ? lib.CHARS.filter(c => c.unlocked && (c.id === 'rocco' || this.flags.unlocked.has(c.id))).map(c => ({ label: `${c.name} — ${c.sub}`, value: c.id })) : [];
             if (!opts.length) { this.dialogue.show(t.item.label || 'Mirror', ['Just you. The roster has not loaded.']); return; }
             opts.push({ label: 'Stay as you are', value: null });
@@ -506,7 +506,7 @@ class WorldEngine {
             return;
         }
         if (t.kind === 'examine' && t.item.list === 'resume') {
-            // Progress that survives coming back, with no account (owner, 2026-09-26).
+            // Progress that survives coming back, with no account.
             const opts = [{ label: 'Show my resume code', value: 'show' }, { label: 'Enter a resume code', value: 'enter' }, { label: 'Leave it', value: null }];
             this.dialogue.choose(t.item.label || 'Resume', opts, (v) => {
                 if (v === 'show') {
@@ -573,10 +573,10 @@ class WorldEngine {
             return;
         }
         if (t.kind === 'travel') {
-            // The ship's ramp (owner, log 20260914-01): board the ship here, and
-            // it lifts off over this place. The direct list below stays as the
-            // teleporters he also named, every real place bound in the CURRENT
-            // era, from the registry export and the bindings — never hard-wired.
+            // The ship's ramp: board the ship here, and it lifts off over this
+            // place. The direct list below stays as the teleporters, every real
+            // place bound in the CURRENT era, from the registry export and the
+            // bindings — never hard-wired.
             const options = [];
             const hub = this.content.manifest.hub;
             const here = this.space && this.spaceCoords(this.space, this.content.spaces.get(this.space.id));
@@ -613,8 +613,8 @@ class WorldEngine {
         this.dialogue.show('', [t.item && t.item.text ? t.item.text : `${t.label}: nothing happens.`]);
     }
 
-    // A bulletin went out: everyone in Universe B saw it (owner, log 20261007-01),
-    // so it is a save event and a bus event, and NPC lines can ask for it.
+    // A bulletin went out: everyone in Universe B saw it, so it is a save event
+    // and a bus event, and NPC lines can ask for it.
     onNews(item) {
         this.flags.news.seen.add(item.key);
         this.flags.news.count++;

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "_note": "The world manifest. Spaces are playable geometry (content/spaces/). PLACES ARE NOT AUTHORED HERE: content/places.json is written by CAMT's publish job from the archive registry (only publication: public entities), so a place in the game is always a real registry entity and nobody authors locations twice (owner ruling 2026-09-03). `bindings` is the join: which Space represents which Place, by registry slug. A Space with no binding is fiction and is labelled so. Each neighborhood carries `timezone` (IANA) so the game's clock reads the place's own time. TIME: a binding is a point or span on the timeline. `era` is 'present' (unset) or an ISO date; `valid: {from, to}` is the span that space stands for. One place may bind several spaces, one per time. The bus stop lists places whose binding covers the date the player is standing in, so two places that both existed on a date can be travelled between (owner, 2026-09-03: 'locations exist accurately on a timeline'). PRIVACY (owner ruling, log 20260912-02): the player's home is a space station in orbit, not anywhere on Earth; the only Earth places in the game are the public registry entities in places.json, and no place near where the owner lives is ever added because it is nearby.",
+  "_note": "The world manifest. Spaces are playable geometry (content/spaces/). PLACES ARE NOT AUTHORED HERE: content/places.json is written by CAMT's publish job from the archive registry (only publication: public entities), so a place in the game is always a real registry entity and nobody authors locations twice. `bindings` is the join: which Space represents which Place, by registry slug. A Space with no binding is fiction and is labelled so. Each neighborhood carries `timezone` (IANA) so the game's clock reads the place's own time. TIME: a binding is a point or span on the timeline. `era` is 'present' (unset) or an ISO date; `valid: {from, to}` is the span that space stands for. One place may bind several spaces, one per time. The bus stop lists places whose binding covers the date the player is standing in, so two places that both existed on a date can be travelled between ('locations exist accurately on a timeline'). PRIVACY: the player's home is a space station in orbit, not anywhere on Earth; the only Earth places in the game are the public registry entities in places.json, and no place near where the owner lives is ever added because it is nearby.",
   "start": {
     "space": "space:archive-office",
     "spawn": "spawn:default"
@@ -11,7 +11,7 @@
       "name": "Low Earth orbit",
       "region": "orbit",
       "anchor": null,
-      "_note": "Not on Earth, on purpose (owner, 2026-09-12: 'for my privacy and security'). No coordinates, no weather, a UTC clock.",
+      "_note": "Not on Earth, on purpose. No coordinates, no weather, a UTC clock.",
       "spaces": [
         "space:community-block",
         "space:archive-office",
@@ -92,7 +92,7 @@
       "name": "A memory",
       "region": "memory",
       "anchor": null,
-      "_note": "Flashbacks (owner, 2026-09-26): fictional interiors framed as a memory in Texas, bound to no place. No coordinates, no weather; the era label on the space is the clock.",
+      "_note": "Flashbacks: fictional interiors framed as a memory in Texas, bound to no place. No coordinates, no weather; the era label on the space is the clock.",
       "spaces": [
         "space:memory-trailer",
         "space:memory-lot"
@@ -176,7 +176,7 @@
     "space": "space:community-block",
     "spawn": "spawn:from-downtown",
     "label": "Fly to the Station",
-    "_note": "The ship's home (owner, log 20260914-01: one ship, his, the only time machine). From the ground, 'Fly to the Station' at any ramp; from the station's ramp, board the ship over wherever it last was."
+    "_note": "The ship's home (one ship, his, the only time machine). From the ground, 'Fly to the Station' at any ramp; from the station's ramp, board the ship over wherever it last was."
   },
   "quests": [
     "trailer-2020"
@@ -187,6 +187,6 @@
     "sub_plus": "a Cadenza Arthouse world · the household remembers",
     "note": "",
     "note_plus": "You have finished an arc. New game + keeps the animals you unlocked.",
-    "_note": "The title screen's words (owner, log 20260926-01: a title and loading screen, and a title that may load differently the second time through, like a new game plus)."
+    "_note": "The title screen's words (a title and loading screen, and a title that may load differently the second time through, like a new game plus)."
   }
 }

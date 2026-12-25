@@ -1,4 +1,4 @@
-// Title — the door you come in by, every time (owner, log 20260926-01).
+// Title — the door you come in by, every time.
 //
 // "Just like Chrono Trigger had a title screen, it had a loading animation,
 // the title select screen, load game ... so they have a starting point every

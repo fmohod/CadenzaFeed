@@ -7,7 +7,7 @@
 // Owner "world": the engine polls held()/consume(). Owner "terminal": every
 // action is translated to the key CAIN understands and handed to the terminal's
 // handleKey(); a real keyboard event is handed over as-is. The other owner
-// receives nothing. That is the whole rule (Machine Head, 2026-09-03): one owner,
+// receives nothing. That is the whole rule: one owner,
 // never two listeners deciding whether they care.
 class InputRouter {
     constructor() {

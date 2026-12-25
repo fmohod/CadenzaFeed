@@ -9,7 +9,7 @@
     "critter": "rocco",
     "outfit": "jacket"
   },
-  "_note": "The portrait-universe Rocco (owner, 19:20 log 2026-09-26): 'the Rocco from the universe that wears the motorcycle jacket, as an NPC that walks around on two legs within Universe B.' The jacket is a game-side overlay on the shared body until the two-legged sprite comes through the asset route; the universe's name is his to give -- 'jacket' is a placeholder id. Docked at the station with the other visitor.",
+  "_note": "The portrait-universe Rocco — the Rocco from the universe that wears the motorcycle jacket, an NPC that walks around on two legs within Universe B. The jacket is a game-side overlay on the shared body until the two-legged sprite comes through the asset route; the universe's name is his to give -- 'jacket' is a placeholder id. Docked at the station with the other visitor.",
   "dialogue": [
     {
       "lines": [

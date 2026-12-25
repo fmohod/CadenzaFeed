@@ -10,8 +10,7 @@ content/geo/ne_110m_land.geojson so the raster is reproducible offline.
 
 The picture is deliberately retro: two greens for land, a dark sea, a one-pixel
 shore. Pixel (x, y) is lon = x/8 - 180, lat = 90 - y/8; the ship module does
-the same arithmetic. Owner, log 20260914-01: "the world map literally needs to
-be a map of the whole world ... to scale".
+the same arithmetic. The world map is a map of the whole world, to scale.
 """
 import json
 import sys
