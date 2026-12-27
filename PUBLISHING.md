@@ -269,6 +269,7 @@ consistent with slugs (use the same `george-jackson` everywhere).
 - [ ] Prose is inside `<div class="article-body">`.
 - [ ] Italic credit/dateline line is present, and no "About this coverage" note (§2a).
 - [ ] Want it website-only? Set `game-record` to `false`.
+- [ ] `news/press-stats.json`: add this story's still photographs to `photographsPublished`. Animations are not counted. The number was 114 after story 0013.
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "_readme": "Hand-edited file read by /news. Update photographsPublished when you publish new photos. Add real numbers to extraStats as they become measurable (e.g. {\"label\": \"Interview Subjects\", \"value\": 126}). Keep inProgress honest — only stories actively being processed; remove items when published or shelved. Everything else on the dashboard (features, years, last updated) is computed live and never needs editing.",
-  "photographsPublished": 47,
+  "photographsPublished": 114,
   "extraStats": [],
   "inProgress": [
     { "title": "Zydeco Jingle Jam", "beat": "Music" },

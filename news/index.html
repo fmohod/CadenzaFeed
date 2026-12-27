@@ -13,6 +13,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="canonical" href="https://cadenzaarthouse.com/news/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cadenza Arthouse">
+  <meta property="og:title" content="Cadenza Arthouse Press | Independent Journalism, Houston">
+  <meta property="og:description" content="The front door of Cadenza Arthouse Press — an independent newsroom documenting the people, movements, artists, and cultural events shaping Houston. Every story becomes a permanent archival record.">
+  <meta property="og:url" content="https://cadenzaarthouse.com/news/">
+  <meta property="og:image" content="https://cadenzaarthouse.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Cadenza Arthouse News mark in black on a pale gray surface.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cadenza Arthouse Press | Independent Journalism, Houston">
+  <meta name="twitter:description" content="The front door of Cadenza Arthouse Press — an independent newsroom documenting the people, movements, artists, and cultural events shaping Houston. Every story becomes a permanent archival record.">
+  <meta name="twitter:image" content="https://cadenzaarthouse.com/assets/share.jpg">
+  <meta name="twitter:image:alt" content="The Cadenza Arthouse News mark in black on a pale gray surface.">
 </head>
 <body class="all-page press-page">
 
@@ -268,9 +282,12 @@
         const date  = doc.querySelector('meta[name="date"]')?.content || '';
         const beat  = doc.querySelector('meta[property="article:section"]')?.content || '';
 
-        return { folder, title, desc, date, beat, url };
+        // a coming-soon page is known by its title; it is shown but not counted as a published feature
+        const teaser = /^coming soon\b/i.test(title);
+
+        return { folder, title, desc, date, beat, url, teaser };
       } catch {
-        return { folder, title: `Article ${folder}`, desc: '', date: '', beat: '', url: `${BASE_URL}/${folder}/` };
+        return { folder, title: `Article ${folder}`, desc: '', date: '', beat: '', url: `${BASE_URL}/${folder}/`, teaser: false };
       }
     }
 
@@ -438,7 +455,7 @@
           <a href="${m.url}" class="card-image-link">
             <div class="card-image">
               <img src="${thumbSrc(m.folder)}" onerror="thumbFallback(this, '${m.folder}')" alt="${m.title}" loading="lazy">
-              ${m.beat ? `<div class="card-label">${m.beat}</div>` : ''}
+              ${m.teaser ? `<div class="card-label">Coming soon</div>` : (m.beat ? `<div class="card-label">${m.beat}</div>` : '')}
             </div>
           </a>
           <div class="card-body">
@@ -451,14 +468,13 @@
     }
 
     // ── Newsroom at a Glance ─────────────────────────────────
+    // articles: the finished stories only
     function renderGlance(articles, stats) {
       const dates = articles.map(a => a.date).filter(Boolean).sort();
-      const since = dates.length ? dates[0].slice(0, 4) : '2017';
       const latest = dates.length ? dates[dates.length - 1] : '';
 
       const tiles = [
         { value: articles.length, label: 'Published Features' },
-        { value: since, label: 'Documenting Since' },
       ];
       if (stats?.photographsPublished) {
         tiles.push({ value: stats.photographsPublished.toLocaleString('en-US'), label: 'Photographs Published' });
@@ -518,15 +534,28 @@
       `).join('');
     }
 
-    // Unfiltered, the list holds everything below the featured story and
-    // tiles. A search flattens to ALL articles so every match is findable.
-    function archiveSet() { return allArticles.slice(1 + TILE_COUNT); }
+    // The big story is the newest finished one. The row below it starts with any
+    // coming-soon page, then the next finished stories. Both are newest first.
+    function finishedSet() { return allArticles.filter(a => !a.teaser); }
+    function tileSet() {
+      return [...allArticles.filter(a => a.teaser), ...finishedSet().slice(1)].slice(0, TILE_COUNT);
+    }
+    function featureCountText() {
+      const n = finishedSet().length;
+      return `${n} Feature${n !== 1 ? 's' : ''} · Searchable`;
+    }
+
+    // Unfiltered, the list holds everything not already shown as the big story
+    // or in the row below it. A search flattens to ALL articles so every match is findable.
+    function archiveSet() {
+      const shown = new Set([finishedSet()[0], ...tileSet()]);
+      return allArticles.filter(a => !shown.has(a));
+    }
 
     document.getElementById('search-input').addEventListener('input', e => {
       const q = e.target.value.toLowerCase().trim();
       if (!q) {
-        document.getElementById('all-subtitle').textContent =
-          `${allArticles.length} Feature${allArticles.length !== 1 ? 's' : ''} · Searchable`;
+        document.getElementById('all-subtitle').textContent = featureCountText();
         renderList(archiveSet());
         return;
       }
@@ -552,8 +581,6 @@
 
       try {
         const folders = await getArticleFolders();
-        document.getElementById('all-subtitle').textContent =
-          `${folders.length} Feature${folders.length !== 1 ? 's' : ''} · Searchable`;
 
         const metas = [];
         for (let i = 0; i < folders.length; i += 5) {
@@ -567,12 +594,13 @@
         // (folder number ≠ publish date order)
         allArticles.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-        renderFeatured(allArticles[0]);
-        renderTiles(allArticles.slice(1, 1 + TILE_COUNT));
+        document.getElementById('all-subtitle').textContent = featureCountText();
+        renderFeatured(finishedSet()[0] || allArticles[0]);
+        renderTiles(tileSet());
         renderList(archiveSet());
 
         const stats = await statsPromise;
-        renderGlance(allArticles, stats);
+        renderGlance(finishedSet(), stats);
         renderProgress(stats);
       } catch (err) {
         list.innerHTML = `<div class="error-state"><p>The stories didn't load. Please refresh the page.</p></div>`;

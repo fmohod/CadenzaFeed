@@ -179,9 +179,12 @@
           } catch {}
         }
 
-        return { folder, title, desc, date, thumb, url };
+        // a coming-soon page is known by its title; it is shown but not counted as a published article
+        const teaser = /^coming soon\b/i.test(title);
+
+        return { folder, title, desc, date, thumb, url, teaser };
       } catch {
-        return { folder, title: `Article ${folder}`, desc: '', date: '', thumb: PLACEHOLDER, url: `${BASE_URL}/${folder}/` };
+        return { folder, title: `Article ${folder}`, desc: '', date: '', thumb: PLACEHOLDER, url: `${BASE_URL}/${folder}/`, teaser: false };
       }
     }
 
@@ -195,13 +198,14 @@
 
     const CARD_LABELS = ['Featured', 'Recent Coverage', 'From the Archive'];
 
-    function renderCard(meta, index) {
+    // label is the card's corner label; a coming-soon card says so, the others take CARD_LABELS in order
+    function renderCard(meta, index, label) {
       return `
         <article class="card card-${index + 1}" style="animation-delay:${index * 0.12}s">
           <a href="${meta.url}" class="card-image-link">
             <div class="card-image">
               <img src="${meta.thumb}" alt="${meta.title}" loading="lazy">
-              <div class="card-label">${CARD_LABELS[index] || 'Latest'}</div>
+              <div class="card-label">${label}</div>
             </div>
           </a>
           <div class="card-body">
@@ -217,13 +221,18 @@
       const grid = document.getElementById('cards-grid');
       try {
         const folders = await getArticleFolders();
-        document.getElementById('article-count').textContent =
-          `${folders.length} article${folders.length !== 1 ? 's' : ''} published`;
 
         // Fetch all metas so we can sort by date (folder number ≠ publish date order)
         const metas = await Promise.all(folders.map(f => getArticleMeta(f.name)));
         metas.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-        grid.innerHTML = metas.slice(0, 3).map((m, i) => renderCard(m, i)).join('');
+
+        const finished = metas.filter(m => !m.teaser).length;
+        document.getElementById('article-count').textContent =
+          `${finished} article${finished !== 1 ? 's' : ''} published`;
+
+        let next = 0;   // next unused entry of CARD_LABELS
+        grid.innerHTML = metas.slice(0, 3).map((m, i) =>
+          renderCard(m, i, m.teaser ? 'Coming soon' : (CARD_LABELS[next++] || 'Latest'))).join('');
 
         localStorage.setItem('cadenzapress_folders', JSON.stringify(folders.map(f => f.name)));
       } catch (err) {
