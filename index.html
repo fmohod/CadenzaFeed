@@ -208,6 +208,7 @@
       const url = `${BASE_URL}/${folder}/`;
       try {
         const res  = await fetch(url);
+        if (!res.ok) throw new Error(`${url} did not load`);
         const html = await res.text();
         const doc  = new DOMParser().parseFromString(html, 'text/html');
 
@@ -237,7 +238,7 @@
 
         return { folder, title, desc, date, thumb, url, teaser };
       } catch {
-        return { folder, title: `Article ${folder}`, desc: '', date: '', thumb: PLACEHOLDER, url: `${BASE_URL}/${folder}/`, teaser: false };
+        return { folder, title: `Article ${folder}`, desc: '', date: '', thumb: PLACEHOLDER, url: `${BASE_URL}/${folder}/`, teaser: false, failed: true };
       }
     }
 
@@ -287,6 +288,9 @@
         const metas = await Promise.all(folders.map(f => getArticleMeta(f.name)));
         metas.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
+        // A story that did not load has no title or picture, so the served cards and count stay as they are.
+        if (grid.dataset.stories && metas.some(m => m.failed)) return;
+
         const finished = metas.filter(m => !m.teaser).length;
         document.getElementById('article-count').textContent =
           `${finished} article${finished !== 1 ? 's' : ''} published`;
@@ -298,6 +302,8 @@
 
         localStorage.setItem('cadenzapress_folders', JSON.stringify(folders.map(f => f.name)));
       } catch (err) {
+        // The page was served with its list, so a failed load leaves that list alone.
+        if (grid.dataset.stories) { console.error(err); return; }
         grid.innerHTML = `
           <div class="error-state">
             <p>The stories didn't load. <a href="/news/">Browse the Press Archive.</a></p>

@@ -443,6 +443,9 @@
     const TILE_COUNT = 3;   // stories shown as photo tiles after the featured story
 
     let allArticles = [];
+    let allLoaded = false;   // true once every story has loaded
+    const servedList  = document.getElementById('article-list').innerHTML;
+    const servedCount = document.getElementById('all-subtitle').textContent;
 
     document.getElementById('live-date').textContent =
       new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
@@ -461,6 +464,7 @@
       const url = `${BASE_URL}/${folder}/`;
       try {
         const res  = await fetch(url);
+        if (!res.ok) throw new Error(`${url} did not load`);
         const html = await res.text();
         const doc  = new DOMParser().parseFromString(html, 'text/html');
 
@@ -478,7 +482,7 @@
 
         return { folder, title, desc, date, beat, url, teaser };
       } catch {
-        return { folder, title: `Article ${folder}`, desc: '', date: '', beat: '', url: `${BASE_URL}/${folder}/`, teaser: false };
+        return { folder, title: `Article ${folder}`, desc: '', date: '', beat: '', url: `${BASE_URL}/${folder}/`, teaser: false, failed: true };
       }
     }
 
@@ -746,15 +750,20 @@
     document.getElementById('search-input').addEventListener('input', e => {
       const q = e.target.value.toLowerCase().trim();
       if (!q) {
+        if (!allLoaded) {
+          document.getElementById('all-subtitle').textContent = servedCount;
+          document.getElementById('article-list').innerHTML = servedList;
+          return;
+        }
         document.getElementById('all-subtitle').textContent = featureCountText();
         renderList(archiveSet());
         return;
       }
-      const matches = allArticles.filter(a =>
+      const matches = allArticles.filter(a => !a.failed && (
         a.title.toLowerCase().includes(q) ||
         a.desc.toLowerCase().includes(q) ||
         a.beat.toLowerCase().includes(q)
-      );
+      ));
       document.getElementById('all-subtitle').textContent =
         `${matches.length} Match${matches.length !== 1 ? 'es' : ''} Across All Features`;
       renderList(matches);
@@ -793,6 +802,15 @@
         // (folder number ≠ publish date order)
         allArticles.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
+        // A story that did not load has no title or date, so the served stories and count stay as they are,
+        // and the figures, which need every story, are left out.
+        if (list.dataset.stories && metas.some(m => m.failed)) {
+          document.querySelector('.press-glance').style.display = 'none';
+          renderProgress(await statsPromise);
+          return;
+        }
+        allLoaded = true;
+
         document.getElementById('all-subtitle').textContent = featureCountText();
         const lead = finishedSet()[0] || allArticles[0];
         if (!alreadyShows('featured-slot', [lead])) renderFeatured(lead);
@@ -803,6 +821,13 @@
         renderGlance(finishedSet(), stats);
         renderProgress(stats);
       } catch (err) {
+        // The page was served with its stories, so a failed load leaves them alone. There is nothing to search or count.
+        if (list.dataset.stories) {
+          document.querySelector('.press-glance').style.display = 'none';
+          document.querySelector('.search-bar').style.display = 'none';
+          console.error(err);
+          return;
+        }
         list.innerHTML = `<div class="error-state"><p>The stories didn't load. Please refresh the page.</p></div>`;
         document.getElementById('all-subtitle').textContent = '';
         document.getElementById('featured-slot').innerHTML = '';
