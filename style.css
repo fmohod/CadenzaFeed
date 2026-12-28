@@ -690,6 +690,33 @@ main {
 
 .article-body strong { color: #111111; }
 
+/* end of a story: one story to read next, and how to support the work */
+.story-next {
+  margin-top: 56px;
+  padding: 24px 0 0;
+  border-top: 3px solid #111111;
+}
+.story-next p { margin: 0; }
+.story-next .story-next-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7A5F2E;
+}
+.story-next .story-next-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 8px 0 18px;
+}
+.story-next a { color: #111111; text-decoration: none; }
+.story-next a:hover { color: #7A5F2E; }
+.story-next .story-next-support { font-size: 0.95rem; line-height: 1.6; color: #444; }
+.story-next .story-next-support a { text-decoration: underline; text-underline-offset: 3px; }
+.story-next + .article-footer-nav { margin-top: 32px; }
+
 .article-footer-nav {
   display: flex;
   justify-content: space-between;

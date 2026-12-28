@@ -27,6 +27,21 @@
   <meta name="twitter:description" content="Independent news, photography and culture from Houston since 2017. Photo essays, community coverage and stories, free to read.">
   <meta name="twitter:image" content="https://cadenzaarthouse.com/assets/share.jpg">
   <meta name="twitter:image:alt" content="The Cadenza Arthouse News mark in black on a pale gray surface.">
+  <link rel="alternate" type="application/rss+xml" title="Cadenza Arthouse Press" href="https://cadenzaarthouse.com/feed.xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsMediaOrganization",
+  "name": "Cadenza Arthouse",
+  "alternateName": "Cadenza Arthouse Press",
+  "url": "https://cadenzaarthouse.com/",
+  "logo": "https://cadenzaarthouse.com/assets/logo.png",
+  "description": "Independent news, photography and culture from Houston since 2017. Photo essays, community coverage and stories, free to read.",
+  "foundingDate": "2017",
+  "areaServed": "Houston, Texas",
+  "publishingPrinciples": "https://cadenzaarthouse.com/standards.html"
+}
+  </script>
 </head>
 <body>
 
@@ -55,7 +70,7 @@
         </div>
         <div class="masthead-flag-right">
           <span id="live-date" class="masthead-date"></span>
-          <span id="article-count" class="masthead-count"></span>
+          <span id="article-count" class="masthead-count">13 articles published</span>
         </div>
       </div>
 
@@ -90,11 +105,49 @@
         <span class="section-label-sub">Independent Reporting &amp; Features</span>
       </div>
 
-      <div class="cards-grid" id="cards-grid">
-        <!-- Skeleton loaders -->
-        <div class="card skeleton"></div>
-        <div class="card skeleton"></div>
-        <div class="card skeleton"></div>
+      <div class="cards-grid" id="cards-grid" data-stories="0014,0013,0012">
+        <article class="card card-1">
+          <a href="https://cadenzaarthouse.com/0014/" class="card-image-link">
+            <div class="card-image">
+              <img src="https://cadenzaarthouse.com/0014/thumb.jpg" alt="Coming Soon: She Started Something" loading="lazy">
+              <div class="card-label">Coming soon</div>
+            </div>
+          </a>
+          <div class="card-body">
+            <time>December 23, 2026</time>
+            <h2><a href="https://cadenzaarthouse.com/0014/">Coming Soon: She Started Something</a></h2>
+            <p>On Sunday mornings, she teaches yoga in the park. In 2020, she started something for Houston's neighborhoods. Her story is coming soon.</p>
+            <a href="https://cadenzaarthouse.com/0014/" class="read-link">See What Is Coming →</a>
+          </div>
+        </article>
+        <article class="card card-2">
+          <a href="https://cadenzaarthouse.com/0013/" class="card-image-link">
+            <div class="card-image">
+              <img src="https://cadenzaarthouse.com/0013/thumb.jpg" alt="A Nakba Survivor&#x27;s Testimony, Amid a Memorial to Gaza&#x27;s Killed Journalists" loading="lazy">
+              <div class="card-label">Featured</div>
+            </div>
+          </a>
+          <div class="card-body">
+            <time>August 9, 2026</time>
+            <h2><a href="https://cadenzaarthouse.com/0013/">A Nakba Survivor's Testimony, Amid a Memorial to Gaza's Killed Journalists</a></h2>
+            <p>At a Houston exhibition of Gaza photojournalism, 91-year-old Nakba survivor and historian Dr. Ahmad Hasan Joudah anchored a memorial to Palestinian journalists killed covering the war.</p>
+            <a href="https://cadenzaarthouse.com/0013/" class="read-link">Read Article →</a>
+          </div>
+        </article>
+        <article class="card card-3">
+          <a href="https://cadenzaarthouse.com/0012/" class="card-image-link">
+            <div class="card-image">
+              <img src="https://cadenzaarthouse.com/0012/thumb.jpg" alt="Archive Fragment: The Artists of Bisong Art Gallery" loading="lazy">
+              <div class="card-label">Recent Coverage</div>
+            </div>
+          </a>
+          <div class="card-body">
+            <time>July 28, 2026</time>
+            <h2><a href="https://cadenzaarthouse.com/0012/">Archive Fragment: The Artists of Bisong Art Gallery</a></h2>
+            <p>A look back at a March 27, 2022 exhibition at Bisong Art Gallery organized by Diamond Ashman of Melanin Muse Art, featuring talented Houston women artists.</p>
+            <a href="https://cadenzaarthouse.com/0012/" class="read-link">Read Article →</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -217,6 +270,14 @@
         </article>`;
     }
 
+    // True when the element was served already holding exactly these stories, so there is nothing to redraw.
+    function alreadyShows(id, items) {
+      const el = document.getElementById(id);
+      const heads = [...el.querySelectorAll('h2, h3')].map(h => h.textContent.trim());
+      return el.dataset.stories === items.map(m => m.folder).join(',')
+          && heads.length === items.length && heads.every((t, i) => t === items[i].title);
+    }
+
     async function init() {
       const grid = document.getElementById('cards-grid');
       try {
@@ -231,7 +292,8 @@
           `${finished} article${finished !== 1 ? 's' : ''} published`;
 
         let next = 0;   // next unused entry of CARD_LABELS
-        grid.innerHTML = metas.slice(0, 3).map((m, i) =>
+        const top3 = metas.slice(0, 3);
+        if (!alreadyShows('cards-grid', top3)) grid.innerHTML = top3.map((m, i) =>
           renderCard(m, i, m.teaser ? 'Coming soon' : (CARD_LABELS[next++] || 'Latest'))).join('');
 
         localStorage.setItem('cadenzapress_folders', JSON.stringify(folders.map(f => f.name)));

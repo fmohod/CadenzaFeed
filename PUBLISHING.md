@@ -268,6 +268,8 @@ consistent with slugs (use the same `george-jackson` everywhere).
 - [ ] `thumb.jpg` (or `.png`) present; photos in `images/`, and each one named in the page's `PHOTOS` list.
 - [ ] Prose is inside `<div class="article-body">`.
 - [ ] Italic credit/dateline line is present, and no "About this coverage" note (§2a).
+- [ ] The page ends with the "Read next" box (`<aside class="story-next">`, copied from story 0013), pointing at a finished story on a related subject.
+- [ ] The story lists in `index.html` and `news/index.html` hold the new story in the HTML itself, not only through the script. Readers that do not run scripts, AI crawlers among them, see only what is in the HTML.
 - [ ] Want it website-only? Set `game-record` to `false`.
 - [ ] `news/press-stats.json`: add this story's still photographs to `photographsPublished`. Animations are not counted. The number was 114 after story 0013.
 
