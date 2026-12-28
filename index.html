@@ -212,7 +212,7 @@
             ${meta.date ? `<time>${formatDate(meta.date)}</time>` : ''}
             <h2><a href="${meta.url}">${meta.title}</a></h2>
             ${meta.desc ? `<p>${meta.desc}</p>` : ''}
-            <a href="${meta.url}" class="read-link">Read Article →</a>
+            <a href="${meta.url}" class="read-link">${meta.teaser ? 'See What Is Coming' : 'Read Article'} →</a>
           </div>
         </article>`;
     }

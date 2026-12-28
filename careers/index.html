@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/assets/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/assets/favicon-192x192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+    
+    <title>Careers | Cadenza Arthouse</title>
+    <meta http-equiv="refresh" content="0; url=https://cadenzaarthouse.studio/careers/">
+    <link rel="canonical" href="https://cadenzaarthouse.studio/careers/">
+    
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Layout for the moved-page message, as on the 404 page */
+        .error-container {
+            text-align: center;
+            padding: 15vh 1rem;
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .error-code {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 8rem;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+        .error-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .error-message {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            color: #666;
+        }
+        .error-message a {
+            color: inherit;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="masthead">
+        <div class="masthead-inner">
+            <div class="masthead-top-rule"></div>
+            
+            <div class="masthead-flag">
+                <div class="masthead-flag-left">
+                    <span class="masthead-est">Established 2017</span>
+                    <span class="masthead-dot">·</span>
+                    <span class="masthead-loc">Houston, Texas</span>
+                </div>
+                
+                <div class="masthead-flag-center">
+                    <a href="/" class="masthead-logo-link">
+                        <img src="/assets/logo.png" alt="Cadenza Arthouse" class="masthead-logo">
+                    </a>
+                    <div class="masthead-wordmark">
+                        <h1 class="masthead-title">Cadenza Arthouse</h1>
+                        <p class="masthead-tagline">Independent Media&nbsp;&nbsp;·&nbsp;&nbsp;Photography&nbsp;&nbsp;·&nbsp;&nbsp;Cultural Archive</p>
+                    </div>
+                </div>
+                
+                <div class="masthead-flag-right">
+                    <span id="live-date" class="masthead-date"></span>
+                    <span id="article-count" class="masthead-count"></span>
+                </div>
+            </div>
+            
+            <div class="masthead-rule-double">
+                <div class="rule-thick"></div>
+                <div class="rule-thin"></div>
+            </div>
+            
+            <nav class="masthead-nav">
+                <a href="/">Home</a>
+                <a href="/news/">Press Archive</a>
+                <a href="/media/">Media</a>
+                <a href="/about.html">About</a>
+                <a href="/support.html">Support</a>
+                <a href="/campaigns/">Campaigns</a>
+                <a href="https://cadenzaarthouse.studio/shop/">Store</a>
+            </nav>
+            
+            <div class="masthead-bottom-rule"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="error-container">
+            <h2 class="error-title">Careers</h2>
+            <p class="error-message">Our careers page has moved to <a href="https://cadenzaarthouse.studio/careers/">cadenzaarthouse.studio/careers</a>.</p>
+            
+            <div class="all-articles-cta">
+                <a href="https://cadenzaarthouse.studio/careers/" class="cta-button">
+                    <span>Go to Careers</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12,5 19,12 12,19"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-rule"></div>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="/assets/logo.png" alt="Cadenza Arthouse" class="footer-logo">
+                <span class="footer-wordmark">Cadenza Arthouse</span>
+            </div>
+            <p class="footer-mission">Independent media platform documenting culture, art, and community. Est. 2017, Houston, Texas.</p>
+            <p class="footer-links"><a href="/how-we-are-paid.html">How we are paid</a> <a href="/advertise.html">Advertise with us</a> <a href="https://cadenzaarthouse.studio/classifieds/">Free classifieds</a></p>
+            <p class="footer-legal">Self-hosted. Just words.&nbsp;&nbsp;·&nbsp;&nbsp;© 2026 Cadenza Arthouse. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // The date in the masthead, as on the front page
+        document.getElementById('live-date').textContent = new Date().toLocaleDateString('en-US', { 
+            weekday:'long', year:'numeric', month:'long', day:'numeric' 
+        });
+        
+        // No story count on this page
+        document.getElementById('article-count').style.display = 'none';
+    </script>
+</body>
+</html>
